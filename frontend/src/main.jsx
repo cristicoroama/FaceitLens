@@ -8,6 +8,7 @@ import OverlayRoute from "./components/OverlayRoute.jsx";
 import { ALL_LOCALES, DEFAULT_LOCALE } from "./i18n.js";
 import "./index.css";
 import "./styles/shell.css";
+import "./styles/badges.css";
 
 /* Every route exists once per language: /faq, /ru/faq, /pl/faq, /uk/faq.
    Generated rather than written out, because four copies of six routes drift

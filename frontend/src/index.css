@@ -881,7 +881,8 @@ a { color: inherit; }
 /* ---- cover banner (the player's own FACEIT profile image) ---- */
 /* The cover spans the whole card now, not just the name row, so the picture
    reads as one image behind everything. */
-.ph-cover { position: absolute; inset: 0; overflow: hidden; }
+.ph-cover { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.player-hero > :last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
 .ph-cover img {
   width: 100%; height: 100%; object-fit: cover; object-position: center 28%;
   /* Covers are arbitrary user images, so they still need taming — enough that

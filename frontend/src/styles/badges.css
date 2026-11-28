@@ -1,0 +1,27 @@
+.badge[class*="badge-"] {
+  --badge-bg: var(--bg-elev-3);
+  --badge-fg: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 22px; padding: 0 9px; vertical-align: middle; font-size: var(--fs-xs); font-weight: 600;
+  border-radius: var(--r-sm); border: 1px solid var(--badge-bg);
+  background: var(--badge-bg); color: var(--badge-fg);
+  letter-spacing: normal; text-transform: none;
+}
+.badge.badge-primary { --badge-bg: var(--accent); --badge-fg: var(--on-accent); }
+.badge.badge-secondary { --badge-bg: #6d5dfc; --badge-fg: var(--white); }
+.badge.badge-accent { --badge-bg: #1fb2a6; --badge-fg: #04201d; }
+.badge.badge-neutral { --badge-bg: var(--bg-elev-3); --badge-fg: var(--text); }
+.badge.badge-info { --badge-bg: var(--accent-2); --badge-fg: #031827; }
+.badge.badge-success { --badge-bg: var(--win); --badge-fg: #04210f; }
+.badge.badge-warning { --badge-bg: var(--gold); --badge-fg: #261800; }
+.badge.badge-error { --badge-bg: var(--loss); --badge-fg: #2a0606; }
+.badge.badge-soft { background: color-mix(in srgb, var(--badge-bg) 16%, transparent); color: var(--badge-bg); border-color: color-mix(in srgb, var(--badge-bg) 30%, transparent); }
+.badge.badge-outline { background: transparent; color: var(--badge-bg); }
+
+.section-count {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px; margin-left: 6px;
+  border-radius: var(--r-sm); border: 1px solid var(--accent);
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: normal; text-transform: none; line-height: 1; vertical-align: middle;
+}

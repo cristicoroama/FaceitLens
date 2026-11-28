@@ -7,7 +7,6 @@ import { DATE_LOCALE, DEFAULT_LOCALE, makeT } from "../i18n.js";
 import { useEffect, useState } from "react";
 import { API_BASE } from "../api.js";
 import { teamLogo } from "../team-logos.js";
-import { EloTrend } from "./ProfileGlance.jsx";
 
 /* FACEIT's Challenger badge goes to the top 1,000 of a region's level-10
    pool. It's positional, not an ELO band, so it's derived from the ranking
@@ -417,7 +416,6 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
             <FaceitLevel level={player.skill_level} size={46} />
             <div className="ph-elo-value"><CountUp value={player.elo} /></div>
           </div>
-          <EloTrend player={player} lang={lang} />
         </div>
       </div>
 
