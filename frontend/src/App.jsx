@@ -1101,7 +1101,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     label={hero.placeholder}
                   />
                   <button onClick={searchHome} disabled={loading}>
-                    {loading ? "..." : hero.search}
+                    {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : hero.search}
                   </button>
                 </div>
               </div>
@@ -1202,7 +1202,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     <button className="act-btn" onClick={addCompareSlot}>+ Add player</button>
                   )}
                   <button className="btn-primary" onClick={runCompare} disabled={loading}>
-                    {loading ? "..." : "Compare"}
+                    {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Compare"}
                   </button>
                 </div>
               </>
@@ -1221,7 +1221,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     onKeyDown={(e) => e.key === "Enter" && runSquad()}
                   />
                   <button onClick={runSquad} disabled={loading}>
-                    {loading ? "..." : "Search"}
+                    {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Search"}
                   </button>
                 </div>
               </>
@@ -1385,7 +1385,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     onWrapped={() => setShowWrapped(true)}
                   />
                   {(aiLoading || roastLoading) && (
-                    <span className="sh-spinner" role="status" aria-label={t("ph.generating")} />
+                    <span className="loading loading-infinity loading-sm sh-gen-loading" role="status" aria-label={t("ph.generating")} />
                   )}
                 </span>
               </PlayerHeader>

@@ -48,7 +48,7 @@ export default function HaveWeMet({ player }) {
           onChange={(e) => setOther(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && check()}
         />
-        <button onClick={check} disabled={loading}>{loading ? "..." : "Check"}</button>
+        <button onClick={check} disabled={loading}>{loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Check"}</button>
       </div>
       {error && <div className="state error">{error}</div>}
       {result && (

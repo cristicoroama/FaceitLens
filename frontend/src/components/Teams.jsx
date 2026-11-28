@@ -69,7 +69,7 @@ export default function Teams({ onPick }) {
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && search()}
         />
-        <button onClick={search} disabled={loading}>{loading ? "..." : "Search"}</button>
+        <button onClick={search} disabled={loading}>{loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Search"}</button>
       </div>
 
       {error && <div className="state error">{error}</div>}
