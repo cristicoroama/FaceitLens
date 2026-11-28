@@ -98,7 +98,7 @@
 .mr-mvp-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .mr-mvp-tile {
   width: 56px; height: 56px; border-radius: 18px; flex-shrink: 0; display: grid; place-items: center;
-  background: var(--gold); color: #261800; box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 30%, transparent);
+  background: rgba(var(--accent-rgb), .12); color: var(--accent);
 }
 .mr-mvp-tile svg { width: 26px; height: 26px; }
 .mr-mvp-id { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
@@ -119,14 +119,12 @@
 .mr-aw-card { border-radius: var(--r-md) !important; }
 .mr-aw-card .card-body { padding: 12px 14px; }
 .mr-aw-card { --tile: var(--text-dim); }
-.mr-aw-card.k-k { --tile: #8280ff; }
-.mr-aw-card.k-d { --tile: #ff9066; }
-.mr-aw-card.k-s { --tile: #4ad991; }
+.mr-aw-card.k-k, .mr-aw-card.k-d, .mr-aw-card.k-s { --tile: var(--accent); }
 .mr-aw-card.up { --tile: var(--win); }
 .mr-aw-card.down { --tile: var(--loss); }
 .mr-aw-card .mr-aw-ic {
   width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--tile) 18%, transparent); color: var(--tile) !important;
+  background: color-mix(in srgb, var(--tile) 12%, transparent); color: var(--tile) !important;
 }
 .mr-aw-card .mr-aw-ic svg { width: 18px; height: 18px; }
 .mr-aw-val span { text-transform: none; letter-spacing: normal; font-weight: 600; font-size: var(--fs-xs); }
