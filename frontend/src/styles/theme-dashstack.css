@@ -80,4 +80,4 @@ html .section-count, html .panel-count { border-radius: 6px; }
 html .recent-chip, html .hp-pop { background: var(--bg-elev); border-color: var(--border); }
 html .recent-chip:hover, html .hp-pop:hover { border-color: var(--accent); color: var(--accent-soft); }
 
-html.ds .main.is-home::before { opacity: .35; }
+html.ds .main.is-home::before { opacity: .7; }
