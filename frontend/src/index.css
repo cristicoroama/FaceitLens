@@ -37,16 +37,16 @@
 :root {
   color-scheme: dark;
   /* surfaces — a disciplined 4-step ramp, warm-neutral not blue */
-  --bg: #1b2431;
-  --bg-rgb: 27, 36, 49;
-  --bg-elev: #273142;
-  --bg-elev-2: #2e394b;
-  --bg-elev-3: #323d4e;
-  --border: #313d4f;
-  --border-hi: #3e4c62;
+  --bg: #0a0a0c;
+  --bg-rgb: 10, 10, 12;
+  --bg-elev: #121216;
+  --bg-elev-2: #1a1a20;
+  --bg-elev-3: #24242c;
+  --border: #26262e;
+  --border-hi: #34343e;
   /* text */
   --text: #f2f2f5;
-  --text-dim: #a3aec2;
+  --text-dim: #8a8a96;
   /* brand — ONE accent. If it's on everything, it emphasises nothing. */
   --accent: #ff6a21;
   --accent-soft: #ff9257;
@@ -589,16 +589,16 @@ a { color: inherit; }
 .main.is-home::before {
   background-image: image-set(url("/hero-sm.webp") 1x, url("/hero.webp") 2x);
   background-repeat: no-repeat;
-  background-position: center 35%;
+  background-position: right center;
   background-size: cover;
-  opacity: 0.6;
+  opacity: 0.55;
   /* Fade out on every edge so it never ends on a hard line. */
   -webkit-mask-image:
     linear-gradient(to bottom, transparent 0%, var(--black) 18%, var(--black) 58%, transparent 100%),
-    linear-gradient(to right, transparent 0%, var(--black) 14%, var(--black) 86%, transparent 100%);
+    linear-gradient(to right, transparent 0%, var(--black) 38%, var(--black) 88%, transparent 100%);
   mask-image:
     linear-gradient(to bottom, transparent 0%, var(--black) 18%, var(--black) 58%, transparent 100%),
-    linear-gradient(to right, transparent 0%, var(--black) 14%, var(--black) 86%, transparent 100%);
+    linear-gradient(to right, transparent 0%, var(--black) 38%, var(--black) 88%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
