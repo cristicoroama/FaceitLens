@@ -21,7 +21,15 @@ const IC = {
   ),
 };
 
-export default function SteamInfo({ steam }) {
+const MIN_PER_MATCH = 45;
+
+function estimateHours(matches) {
+  return matches > 0 ? Math.round((matches * MIN_PER_MATCH) / 60) : 0;
+}
+
+export default function SteamInfo({ steam, matches = 0 }) {
+  const est = estimateHours(matches);
+  const estTitle = `Estimated from ${matches.toLocaleString()} matches found on FACEIT, using roughly ${MIN_PER_MATCH} minutes per match. Real Steam hours are private.`;
   if (!steam) {
     return (
       <div className="state">
@@ -45,8 +53,20 @@ export default function SteamInfo({ steam }) {
       <div className="steam-grid">
         <div className="scard">
           <div className="scard-ic">{IC.hours}</div>
-          <div className="scard-val">{steam.hours_cs2 ?? "—"}</div>
-          <div className="scard-label">CS2 Hours</div>
+          {steam.hours_cs2 == null && est > 0 ? (
+            <>
+              <div className="scard-val" title={estTitle}>~{est.toLocaleString()}</div>
+              <div className="scard-label" title={estTitle}>
+                Est. hours
+                <span className="scard-info" aria-label={estTitle} tabIndex={0}>i</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="scard-val">{steam.hours_cs2 ?? "—"}</div>
+              <div className="scard-label">CS2 Hours</div>
+            </>
+          )}
         </div>
         <div className="scard">
           <div

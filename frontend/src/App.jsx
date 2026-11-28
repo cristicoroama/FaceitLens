@@ -977,7 +977,12 @@ export default function App({ lang = DEFAULT_LOCALE }) {
       case "met":
         return <HaveWeMet player={data.nickname} />;
       case "steam":
-        return <SteamInfo steam={data.steam} />;
+        return (
+          <SteamInfo
+            steam={data.steam}
+            matches={(Number(data.stats?.matches) || 0) + (Number((data.game_history || []).find((g) => g.game === "csgo")?.matches) || 0)}
+          />
+        );
       case "nicknames":
         return <Nicknames nicknames={data.nicknames} history={data.nickname_history} player={data.nickname} />;
       default:
