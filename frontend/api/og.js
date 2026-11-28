@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
-    const r = await fetch(`${backend}/api/og/${encodeURIComponent(nick)}.png`, { signal: ctrl.signal });
+    const r = await fetch(`${backend}/api/og/${encodeURIComponent(nick)}.png`, { signal: ctrl.signal, headers: { Referer: "https://faceit-lens.com/", ...(process.env.FACEITLENS_API_KEY ? { "X-API-Key": process.env.FACEITLENS_API_KEY } : {}) } });
     const type = r.headers.get("content-type") || "";
     if (!r.ok || !type.startsWith("image/")) throw new Error("bad");
     const buf = Buffer.from(await r.arrayBuffer());

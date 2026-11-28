@@ -17,7 +17,9 @@ export default async function handler(req, res) {
   const timer = setTimeout(() => ctrl.abort(), 2500);
   try {
     if (backend && nick) {
-      const r = await fetch(`${backend}/api/player/${encodeURIComponent(nick)}/`, { signal: ctrl.signal });
+      const headers = { Referer: "https://faceit-lens.com/" };
+      if (process.env.FACEITLENS_API_KEY) headers["X-API-Key"] = process.env.FACEITLENS_API_KEY;
+      const r = await fetch(`${backend}/api/player/${encodeURIComponent(nick)}/`, { signal: ctrl.signal, headers });
       if (r.ok) {
         const p = await r.json();
         title = `${p.nickname} — Level ${p.skill_level ?? "?"} · ${p.elo ?? "?"} FACEIT ELO`;

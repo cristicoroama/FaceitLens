@@ -433,6 +433,18 @@ class PickemTeamInline(admin.TabularInline):
 
 @admin.register(PickemStage)
 class PickemStageAdmin(admin.ModelAdmin):
+    actions = ["sync_liquipedia"]
+
+    @admin.action(description="Sync results and teams from Liquipedia")
+    def sync_liquipedia(self, request, queryset):
+        from . import pickem_sync
+        for st in queryset:
+            try:
+                for line in pickem_sync.sync_stage(st):
+                    self.message_user(request, line)
+            except Exception as exc:
+                self.message_user(request, f"{st}: {exc}", level="error")
+
     list_display = ("__str__", "lock_at", "picks_30", "picks_03", "picks_adv")
     inlines = [PickemTeamInline]
 

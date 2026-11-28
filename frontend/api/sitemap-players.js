@@ -14,7 +14,7 @@ async function loadPlayers() {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 9000);
   try {
-    const r = await fetch(`${backend}/api/sitemap/players/`, { signal: ctrl.signal });
+    const r = await fetch(`${backend}/api/sitemap/players/`, { signal: ctrl.signal, headers: { Referer: "https://faceit-lens.com/", ...(process.env.FACEITLENS_API_KEY ? { "X-API-Key": process.env.FACEITLENS_API_KEY } : {}) } });
     if (r.ok) return (await r.json()).items || [];
   } catch {
   } finally {

@@ -42,7 +42,7 @@ const pct = (v) => (v === null || v === undefined || v === "" ? null : `${v}%`);
  * real person to save a nicer <title>, which is a bad trade — the canonical is
  * what actually matters here and it doesn't need the backend at all. So: a
  * short leash, and generic-but-correct tags if it isn't met. */
-const BACKEND_TIMEOUT_MS = 1500;
+const BACKEND_TIMEOUT_MS = 3500;
 
 /* Reused across invocations on a warm lambda, so the shell is normally loaded
  * once per instance rather than once per request. */
@@ -121,6 +121,12 @@ function forwardedQuery(query) {
  *
  * Returns { answered, player }.
  */
+function backendHeaders() {
+  const h = { Referer: `${SITE_URL}/` };
+  if (process.env.FACEITLENS_API_KEY) h["X-API-Key"] = process.env.FACEITLENS_API_KEY;
+  return h;
+}
+
 async function getPlayer(nick) {
   const backend = process.env.BACKEND_URL;
   if (!backend || !nick) return { answered: false, player: null };
@@ -130,7 +136,7 @@ async function getPlayer(nick) {
   try {
     const r = await fetch(
       `${backend}/api/player/${encodeURIComponent(nick)}/`,
-      { signal: ctrl.signal },
+      { signal: ctrl.signal, headers: backendHeaders() },
     );
     if (r.ok) return { answered: true, player: await r.json() };
     // A clear "no such player" is an answer. A 5xx is the backend struggling,
