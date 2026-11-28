@@ -69,37 +69,54 @@ export default function TeammatesFull({ mates, onPick, nickname }) {
         </div>
       )}
 
-      <div className="lrows stagger">
-        {list.map((m, i) => {
-          const wr = Number(m.win_rate) || 0;
-          const color = wr >= 50 ? "var(--win)" : "var(--loss)";
-          const s = sort === "synergy" ? m : syn.find(m);
-          return (
-            <div
-              className={`lrow ${onPick ? "lrow-click" : ""}`}
-              key={m.player_id || m.nickname}
-              onClick={onPick ? () => onPick(m.nickname) : undefined}
-            >
-              <span className="lrow-rank">#{i + 1}</span>
-              {m.avatar ? (
-                <img className="lrow-ava img" src={m.avatar} alt="" loading="lazy"
-                  onError={(e) => { e.currentTarget.style.display = "none"; }} />
-              ) : (
-                <div className="lrow-ava">{initials(m.nickname)}</div>
-              )}
-              <div className="lrow-main">
-                <div className="lrow-name">{m.nickname}<SynergyDelta row={s} /></div>
-                <div className="lrow-track">
-                  <div className="lrow-fill" style={{ width: `${wr}%`, background: color }} />
-                </div>
-              </div>
-              <div className="lrow-side">
-                <div className="lrow-big" style={{ color }}>{Math.round(wr)}%</div>
-                <div className="lrow-dim">{m.games} games</div>
-              </div>
-            </div>
-          );
-        })}
+      <div className="dtable-wrap">
+        <table className="dtable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Games</th>
+              <th>Win rate</th>
+              <th>Synergy</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((m, i) => {
+              const wr = Number(m.win_rate) || 0;
+              const s = sort === "synergy" ? m : syn.find(m);
+              return (
+                <tr key={m.player_id || m.nickname} className={onPick ? "click" : ""} onClick={onPick ? () => onPick(m.nickname) : undefined}>
+                  <td className="dtable-rank">{i + 1}</td>
+                  <td>
+                    <div className="dtable-player">
+                      {m.avatar ? (
+                        <img className="dtable-av" src={m.avatar} alt="" loading="lazy"
+                          onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} />
+                      ) : (
+                        <span className="dtable-av dtable-av-empty">{initials(m.nickname)}</span>
+                      )}
+                      <div>
+                        <div className="dtable-name">{m.nickname}</div>
+                        <div className="dtable-sub">{m.games} games together</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="dtable-num">{m.games}</td>
+                  <td>
+                    <span className={`badge ${wr >= 50 ? "badge-success" : "badge-error"} badge-soft`}>{Math.round(wr)}%</span>
+                  </td>
+                  <td><SynergyDelta row={s} /></td>
+                  <td className="dtable-act">
+                    {onPick && (
+                      <button type="button" className="dtable-btn" onClick={(e) => { e.stopPropagation(); onPick(m.nickname); }}>details</button>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );

@@ -41,8 +41,8 @@ export default function TrustScore({ trust, steamLevel }) {
           valueSize={38}
         />
       </div>
-      <div className="trust2-tier" style={{ color, borderColor: color }}>
-        {trust.tier}
+      <div className="trust2-tier" style={{ color, borderColor: `color-mix(in srgb, ${color} 35%, transparent)`, background: `color-mix(in srgb, ${color} 14%, transparent)` }}>
+        {trust.tier ? trust.tier.charAt(0) + trust.tier.slice(1).toLowerCase() : ""}
       </div>
 
       <div className="trust-sub">Breakdown</div>

@@ -25,10 +25,10 @@ const METRICS = {
 };
 
 const TIER_META = {
-  great: { color: "#22c55e", text: "GREAT" },
-  good:  { color: "#84cc16", text: "GOOD" },
-  okay:  { color: "#eab308", text: "OKAY" },
-  poor:  { color: "#ef4444", text: "POOR" },
+  great: { color: "#22c55e", text: "Great" },
+  good:  { color: "#84cc16", text: "Good" },
+  okay:  { color: "#eab308", text: "Okay" },
+  poor:  { color: "#ef4444", text: "Poor" },
 };
 
 function tierFor(cfg, value) {
