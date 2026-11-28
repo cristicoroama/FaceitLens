@@ -20,6 +20,7 @@ import BanBanner from "./components/BanBanner.jsx";
 import ProfileSidebar from "./components/ProfileSidebar.jsx";
 import ProfileTabs from "./components/ProfileTabs.jsx";
 import SearchInput from "./components/SearchInput.jsx";
+import { PlayerChip, PopularPlayers, useMiniPlayers } from "./components/HomePlayers.jsx";
 import MiniHeader from "./components/MiniHeader.jsx";
 import ToolAbout from "./components/ToolAbout.jsx";
 import AccountMenu from "./components/AccountMenu.jsx";
@@ -360,6 +361,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
   const [notice, setNotice] = useState(null);
   const [recent, setRecent] = useState([]);
   const [favs, setFavs] = useState(getFavorites());
+  const chipInfo = useMiniPlayers([...favs, ...recent.map((r) => r.nickname)].filter(Boolean).slice(0, 24));
   const [user, setUser] = useState(null);
   const [incidentStatus, setIncidentStatus] = useState(null);
   const [copied, setCopied] = useState(false);
@@ -1094,7 +1096,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                   <div className="recent-label">{Icon.star} {t("home.favorites")}</div>
                   <div className="recent-chips">
                     {favs.map((n) => (
-                      <button key={n} className="recent-chip" onClick={() => go(n)}>{n}</button>
+                      <PlayerChip key={n} nick={n} info={chipInfo[n.toLowerCase()]} onPick={go} />
                     ))}
                   </div>
                 </div>
@@ -1105,13 +1107,13 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                   <div className="recent-label">{t("home.recent")}</div>
                   <div className="recent-chips">
                     {recent.map((r) => (
-                      <button key={r.nickname} className="recent-chip" onClick={() => go(r.nickname)}>
-                        {r.nickname}
-                      </button>
+                      <PlayerChip key={r.nickname} nick={r.nickname} info={chipInfo[r.nickname.toLowerCase()]} onPick={go} />
                     ))}
                   </div>
                 </div>
               )}
+
+              <PopularPlayers lang={lang} onPick={go} label={t("home.popular")} />
 
               <a
                 className="home-promo sh-home-promo"

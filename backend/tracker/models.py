@@ -1033,3 +1033,26 @@ class EncounterBan(models.Model):
 
     def __str__(self):
         return f"{self.owner_player_id} met {self.nickname} ({self.ban_type})"
+
+
+class PlayerView(models.Model):
+    player_id = models.CharField(max_length=64, unique=True)
+    nickname = models.CharField(max_length=100)
+    views = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.nickname}: {self.views}"
+
+
+class PlayerViewDay(models.Model):
+    day = models.DateField(db_index=True)
+    player_id = models.CharField(max_length=64)
+    nickname = models.CharField(max_length=100)
+    views = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        unique_together = ("day", "player_id")
+
+    def __str__(self):
+        return f"{self.day} {self.nickname}: {self.views}"

@@ -530,3 +530,13 @@ from .models import DiscordLink  # noqa: E402
 class DiscordLinkAdmin(admin.ModelAdmin):
     list_display = ("user", "discord_id", "linked_at")
     search_fields = ("discord_id", "user__username")
+
+
+from .models import PlayerView  # noqa: E402
+
+
+@admin.register(PlayerView)
+class PlayerViewAdmin(admin.ModelAdmin):
+    list_display = ("nickname", "views", "updated_at")
+    search_fields = ("nickname", "player_id")
+    ordering = ("-views",)

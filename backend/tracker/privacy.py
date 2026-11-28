@@ -161,6 +161,8 @@ def purge(player_id=None, steamid=None, nicknames=()):
         rm("BanRecord", m.BanRecord.objects.filter(player_id=player_id))
         rm("SeasonSnapshot", m.SeasonSnapshot.objects.filter(player_id=player_id))
         rm("LiveMatchState", m.LiveMatchState.objects.filter(player_id=player_id))
+        rm("PlayerView", m.PlayerView.objects.filter(player_id=player_id))
+        rm("PlayerViewDay", m.PlayerViewDay.objects.filter(player_id=player_id))
     if steamid:
         rm("DemoPlayerStat", m.DemoPlayerStat.objects.filter(steamid=str(steamid)))
         rm("AllstarClip", m.AllstarClip.objects.filter(steamid=str(steamid)))
@@ -186,7 +188,9 @@ def purge(player_id=None, steamid=None, nicknames=()):
         keys += [f"summary:{n}", f"og:{n}", f"teamsearch:{n}:10", f"pnick:{n}"]
     if player_id:
         keys += [f"rms:{player_id}", f"finv:{player_id}", f"live2:{player_id}", f"live:{player_id}", f"phubids:{player_id}"]
-    keys += ["sitemap:players", "challengers"]
+    for n in names:
+        keys.append(f"pmini:{n}")
+    keys += ["sitemap:players", "challengers", "popular:v1"]
     cache.delete_many(keys)
     out["nicknames"] = sorted(names)
     return out

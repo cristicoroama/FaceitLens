@@ -2,6 +2,7 @@ from django.http import JsonResponse, HttpResponse
 import json
 import logging
 import os
+import re
 import requests as _rq
 from django.core.cache import cache
 from django.views.decorators.http import require_GET, require_POST
@@ -1740,6 +1741,34 @@ def player_analysis(request, nickname):
         return JsonResponse({"error": str(exc)}, status=404)
     except faceit.FaceitError as exc:
         return _faceit_error(exc)
+    except Exception as exc:
+        return _internal_error(exc)
+
+
+@csrf_exempt
+@require_POST
+def player_view(request, player_id):
+    from . import player_views, privacy
+    if not re.fullmatch(r"[0-9a-f-]{36}", player_id or ""):
+        return JsonResponse({"error": "Bad player id."}, status=400)
+    nick = (request.GET.get("n") or "")[:100]
+    if privacy.is_suppressed(player_id, None, nick):
+        return JsonResponse({"error": privacy.UNAVAILABLE}, status=404)
+    return JsonResponse({"views": player_views.record(request, {"player_id": player_id, "nickname": nick})})
+
+
+@require_GET
+def players_mini(request):
+    from . import player_views
+    nicks = (request.GET.get("nicks") or "").split(",")
+    return JsonResponse({"players": player_views.minis(nicks)})
+
+
+@require_GET
+def popular_players(request):
+    from . import player_views
+    try:
+        return JsonResponse({"players": player_views.popular()})
     except Exception as exc:
         return _internal_error(exc)
 

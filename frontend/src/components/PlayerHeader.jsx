@@ -4,7 +4,8 @@ import LiveMatch from "./LiveMatch.jsx";
 import { FaceitLevel, Flag, ChallengerBadge } from "./RankIcons.jsx";
 import { SteamIcon, FaceitIcon, TwitchIcon } from "./BrandIcons.jsx";
 import { DATE_LOCALE, DEFAULT_LOCALE, makeT } from "../i18n.js";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { API_BASE } from "../api.js";
 
 /* FACEIT's Challenger badge goes to the top 1,000 of a region's level-10
    pool. It's positional, not an ELO band, so it's derived from the ranking
@@ -110,7 +111,29 @@ function PS({ label, value, tone, title }) {
   );
 }
 
+const viewCache = new Map();
+
+function usePlayerViews(id, nick) {
+  const [views, setViews] = useState(() => viewCache.get(id) || 0);
+  useEffect(() => {
+    if (!id) return undefined;
+    if (viewCache.has(id)) { setViews(viewCache.get(id)); return undefined; }
+    let alive = true;
+    fetch(`${API_BASE}/api/views/${encodeURIComponent(id)}/?n=${encodeURIComponent(nick || "")}`, { method: "POST" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || !alive) return;
+        viewCache.set(id, j.views || 0);
+        setViews(j.views || 0);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [id]);
+  return views;
+}
+
 export default function PlayerHeader({ player, children, onRefresh, refreshing, lang = DEFAULT_LOCALE }) {
+  const views = usePlayerViews(player.player_id, player.nickname);
   const t = makeT(lang);
   const s = player.stats || {};
   // The API's faceit_url is the reliable one (it survives odd nicknames);
@@ -279,6 +302,14 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
               <span className="ph-age" title={t("ph.created", { date: age.full })}>
                 {t("ph.since", { when: age.when })}
                 <i>{age.age}</i>
+              </span>
+            )}
+            {views > 0 && (
+              <span className="ph-views" title={t("ph.viewsTitle")}>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />
+                </svg>
+                {t("ph.views", { n: views.toLocaleString(lang) })}
               </span>
             )}
           </div>
