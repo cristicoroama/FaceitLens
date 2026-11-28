@@ -13,7 +13,7 @@ ELO, match history, map performance, trust score and live matches, all in one pl
 
 <br />
 
-<img src="frontend/public/og.png" alt="FaceitLens preview" width="820" />
+<img src="docs/preview.png" alt="FaceitLens homepage" width="900" />
 
 </div>
 
