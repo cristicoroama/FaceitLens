@@ -13,7 +13,11 @@ import "./styles/ui-kit.css";
 import "./styles/dashstack.css";
 import "./styles/theme-dashstack.css";
 
-if (!location.pathname.startsWith("/overlay/")) document.documentElement.classList.add("ds");
+try {
+  if (!location.pathname.startsWith("/overlay/") && localStorage.getItem("fl_theme") === "light") {
+    document.documentElement.classList.add("ds");
+  }
+} catch { /* storage blocked */ }
 
 /* Every route exists once per language: /faq, /ru/faq, /pl/faq, /uk/faq.
    Generated rather than written out, because four copies of six routes drift

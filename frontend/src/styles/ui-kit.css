@@ -78,3 +78,6 @@
 .ban-banner-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ban-banner-body b { font-size: var(--fs-md); font-weight: 700; }
 .ban-banner-body span { font-size: var(--fs-sm); opacity: .85; }
+
+.btn-primary { min-height: 38px; padding: 9px 22px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-primary:disabled { opacity: .6; cursor: default; }

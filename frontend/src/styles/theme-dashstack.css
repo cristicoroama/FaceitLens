@@ -6,29 +6,20 @@ html.ds {
   --bg-elev-3: #323d4e;
   --border: #313d4f;
   --border-hi: #3f4d64;
-  --text: #ffffff;
   --text-dim: #a3aec2;
-  --accent: #4880ff;
-  --accent-soft: #6f9bff;
-  --accent-rgb: 72, 128, 255;
-  --on-accent: #ffffff;
-  --win: #00b69b;
-  --loss: #f93c65;
-  --gold: #fec53d;
   --r-sm: 8px;
   --r-md: 14px;
   --r-lg: 14px;
   --shadow: 0 4px 18px rgba(0, 0, 0, .18);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, .14);
-  --glow: 0 0 0 3px rgba(72, 128, 255, .25);
-  --focus-ring: 0 0 0 3px rgba(72, 128, 255, .35);
   background: var(--bg);
 }
-html.ds body { background: var(--bg); letter-spacing: .1px; }
+html.ds body { background: var(--bg); }
+
 
 html.ds .topnav { background: var(--bg-elev); border-bottom: 0; box-shadow: 0 1px 0 var(--border); }
 html.ds .tn-link, html.ds .tn-trigger { border-radius: 8px; font-weight: 600; }
-html.ds .tn-link.active, html.ds .tn-trigger.active { color: #fff; background: var(--accent); }
+html.ds .tn-link.active, html.ds .tn-trigger.active { color: var(--accent); background: none; }
 html.ds .tn-search .autocomplete input {
   background: var(--bg-elev-3); border: 1px solid var(--border); border-radius: 19px;
 }
@@ -37,19 +28,19 @@ html.ds .search > input, html.ds .compare-input, html.ds .autocomplete input {
   background: var(--bg-elev); border-color: var(--border); border-radius: 12px;
 }
 html.ds .search button, html.ds .btn-primary {
-  background: var(--accent); color: #fff; border-radius: 12px; font-weight: 700;
-  box-shadow: 0 6px 16px rgba(72, 128, 255, .25);
+  background: var(--accent); color: var(--on-accent); border-radius: 12px; font-weight: 700;
+  box-shadow: 0 6px 16px rgba(var(--accent-rgb), .25);
 }
 html.ds .search button:hover:not(:disabled), html.ds .btn-primary:hover { background: var(--accent-soft); }
 
 html.ds .act-btn { background: var(--bg-elev-3); border-color: var(--border); border-radius: 8px; }
 html.ds .act-btn:hover { background: color-mix(in srgb, var(--bg-elev-3) 70%, #fff 6%); }
-html.ds .act-btn.on { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: none; }
+html.ds .act-btn.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); box-shadow: none; }
 
 html.ds .ptabs { border-bottom: 0; gap: 6px; padding: 6px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; }
 html.ds .ptab { border-radius: 8px; padding-top: 9px; padding-bottom: 9px; text-transform: none; letter-spacing: normal; font-weight: 600; }
-html.ds .ptab::after { display: none; }
-html.ds .ptab.active { background: var(--accent); color: #fff; }
+html.ds .ptab::after, html.ds .ptabs::before { display: none; }
+html.ds .ptab.active { background: var(--accent); color: var(--on-accent); }
 html.ds .ptab:hover:not(.active) { background: var(--bg-elev-3); }
 
 html.ds .panel, html.ds .player-hero, html.ds .psb-card, html.ds .ov-card {
@@ -91,14 +82,7 @@ html.ds .panel table thead th:last-child { border-radius: 0 12px 12px 0; }
 html.ds .lb-row:hover { background: var(--bg-elev-3); }
 html.ds .lb-row:hover .lb-name { color: var(--accent-soft); }
 
-html.ds .section-count, html.ds .panel-count { background: var(--accent); border-color: var(--accent); color: #fff; border-radius: 6px; }
-html.ds .badge.badge-success:not(.badge-soft):not(.badge-outline) { --badge-bg: #00b69b; --badge-fg: #fff; }
-html.ds .badge.badge-error:not(.badge-soft):not(.badge-outline) { --badge-bg: #ef3826; --badge-fg: #fff; }
-html.ds .badge.badge-warning:not(.badge-soft):not(.badge-outline) { --badge-bg: #ffa756; --badge-fg: #2b1600; }
-html.ds .badge.badge-info:not(.badge-soft):not(.badge-outline) { --badge-bg: #4880ff; --badge-fg: #fff; }
-html.ds .badge.badge-secondary { --badge-bg: #6226ef; --badge-fg: #fff; }
-html.ds .mhl.best .mhl-tag { background: #00b69b; border-color: #00b69b; color: #fff; }
-html.ds .mhl.worst .mhl-tag { background: #ef3826; border-color: #ef3826; color: #fff; }
+html.ds .section-count, html.ds .panel-count { border-radius: 6px; }
 
 html.ds .recent-chip, html.ds .hp-pop { background: var(--bg-elev); border-color: var(--border); }
 html.ds .recent-chip:hover, html.ds .hp-pop:hover { border-color: var(--accent); color: var(--accent-soft); }
