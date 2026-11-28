@@ -50,46 +50,36 @@ export default function SteamInfo({ steam, matches = 0 }) {
         <div className="panel-title">Steam Account</div>
       </div>
 
-      <div className="steam-grid">
-        <div className="scard">
-          <div className="scard-ic">{IC.hours}</div>
+      <div className="dstats">
+        <div className="dstat">
+          <div className="dstat-fig">{IC.hours}</div>
           {steam.hours_cs2 == null && est > 0 ? (
             <>
-              <div className="scard-val" title={estTitle}>~{est.toLocaleString()}</div>
-              <div className="scard-label" title={estTitle}>
-                Est. hours
-                <span className="scard-info" aria-label={estTitle} tabIndex={0}>i</span>
+              <div className="dstat-title" title={estTitle}>
+                Est. CS2 hours <span className="scard-info" aria-label={estTitle} tabIndex={0}>i</span>
               </div>
+              <div className="dstat-value" title={estTitle}>~{est.toLocaleString()}</div>
+              <div className="dstat-desc">from {matches.toLocaleString()} FACEIT matches</div>
             </>
           ) : (
             <>
-              <div className="scard-val">{steam.hours_cs2 ?? "—"}</div>
-              <div className="scard-label">CS2 Hours</div>
+              <div className="dstat-title">CS2 hours</div>
+              <div className="dstat-value">{steam.hours_cs2 != null ? steam.hours_cs2.toLocaleString() : "—"}</div>
+              <div className="dstat-desc">{steam.hours_cs2 != null ? "From Steam" : "Private on Steam"}</div>
             </>
           )}
         </div>
-        <div className="scard">
-          <div
-            className="scard-ic"
-            style={{
-              color: clean ? "var(--win)" : "var(--loss)",
-              borderColor: clean ? "color-mix(in srgb, var(--win) 40%, transparent)" : "color-mix(in srgb, var(--loss) 40%, transparent)",
-              background: clean
-                ? "color-mix(in srgb, var(--win) 12%, transparent)"
-                : "color-mix(in srgb, var(--loss) 12%, transparent)",
-            }}
-          >
-            {IC.vac}
-          </div>
-          <div className="scard-val" style={{ color: clean ? "var(--win)" : "var(--loss)" }}>
-            {clean ? "Clean" : "VAC"}
-          </div>
-          <div className="scard-label">{steam.vac_count ? `${steam.vac_count} ban(s)` : "VAC Status"}</div>
+        <div className="dstat">
+          <div className="dstat-fig" style={{ color: clean ? "var(--win)" : "var(--loss)" }}>{IC.vac}</div>
+          <div className="dstat-title">VAC status</div>
+          <div className="dstat-value" style={{ color: clean ? "var(--win)" : "var(--loss)" }}>{clean ? "Clean" : "VAC"}</div>
+          <div className="dstat-desc">{steam.vac_count ? `${steam.vac_count} ban(s) on record` : "No bans on record"}</div>
         </div>
-        <div className="scard">
-          <div className="scard-ic">{IC.created}</div>
-          <div className="scard-val" style={{ fontSize: 19 }}>{dateFrom(steam.created)}</div>
-          <div className="scard-label">Account Created</div>
+        <div className="dstat">
+          <div className="dstat-fig">{IC.created}</div>
+          <div className="dstat-title">Account created</div>
+          <div className="dstat-value">{dateFrom(steam.created)}</div>
+          <div className="dstat-desc">{steam.created ? `${Math.max(0, Math.floor((Date.now() / 1000 - steam.created) / 31557600))} years ago` : "Unknown"}</div>
         </div>
       </div>
 

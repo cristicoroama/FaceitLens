@@ -22,6 +22,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { injectMeta, injectBody, canonicalUrl, buildAlternates, SITE_URL, renderCrawlLinks, playerDataScript } from "../lib/seo.js";
 import { CRAWL_LINKS } from "../src/page-meta.js";
+import { aboutText } from "../lib/about.js";
 import { ALL_LOCALES, DEFAULT_LOCALE, PLAYER_META, STAT_LABELS, FACT_LABELS, localePath } from "../src/i18n.js";
 import { COUNTRY_NAMES } from "../src/country-names.js";
 
@@ -269,6 +270,10 @@ export default async function handler(req, res) {
           return `${m.map} — ${bits.join(", ")}`;
         }),
       }];
+    }
+    if (lang === DEFAULT_LOCALE) {
+      const about = aboutText(player);
+      if (about) sections = [...(sections || []), { heading: `About ${player.nickname}`, text: about }];
     }
 
     /* schema.org has no vocabulary for a Counter-Strike ELO, so the stats go in

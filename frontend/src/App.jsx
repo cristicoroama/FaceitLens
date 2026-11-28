@@ -22,6 +22,15 @@ import ProfileTabs from "./components/ProfileTabs.jsx";
 import SearchInput from "./components/SearchInput.jsx";
 import { PlayerChip, PopularPlayers, useMiniPlayers } from "./components/HomePlayers.jsx";
 import DiscordToast from "./components/DiscordToast.jsx";
+import useTypewriter from "./hooks/useTypewriter.js";
+
+const SEARCH_EXAMPLES = [
+  "donk666",
+  "76561198034202275",
+  "faceit.com/en/players/ZywOo",
+  "steamcommunity.com/profiles/76561198034202275",
+  "m0NESY",
+];
 import MiniHeader from "./components/MiniHeader.jsx";
 import ToolAbout from "./components/ToolAbout.jsx";
 import AccountMenu from "./components/AccountMenu.jsx";
@@ -158,10 +167,10 @@ function buildNav(t, lang, flags = {}) {
   return [
     { label: t("nav.leaderboards"), items: [
       item("leaderboard", "/leaderboard/EU", t("nav.europe"), Icon.trophy, t("hint.europe")),
-      item("leaderboard:NA", "/leaderboard/NA", t("nav.northAmerica"), Icon.award),
-      item("leaderboard:SA", "/leaderboard/SA", t("nav.southAmerica"), Icon.barChartLine),
-      item("leaderboard:SEA", "/leaderboard/SEA", t("nav.southeastAsia"), Icon.graphUpArrow),
-      item("leaderboard:OCE", "/leaderboard/OCE", t("nav.oceania"), Icon.tags),
+      item("leaderboard:NA", "/leaderboard/NA", t("nav.northAmerica"), Icon.trophy),
+      item("leaderboard:SA", "/leaderboard/SA", t("nav.southAmerica"), Icon.trophy),
+      item("leaderboard:SEA", "/leaderboard/SEA", t("nav.southeastAsia"), Icon.trophy),
+      item("leaderboard:OCE", "/leaderboard/OCE", t("nav.oceania"), Icon.trophy),
       item("leaderboard:map", "/leaderboard/map", t("nav.worldMap"), Icon.globe, t("hint.worldMap")),
     ]},
     { label: t("nav.tools"), sections: [
@@ -362,6 +371,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
   const [notice, setNotice] = useState(null);
   const [recent, setRecent] = useState([]);
   const [favs, setFavs] = useState(getFavorites());
+  const typedExample = useTypewriter(SEARCH_EXAMPLES, !nickname);
   const chipInfo = useMiniPlayers([...favs, ...recent.map((r) => r.nickname)].filter(Boolean).slice(0, 24));
   const [user, setUser] = useState(null);
   const [incidentStatus, setIncidentStatus] = useState(null);
@@ -615,6 +625,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
       setData(null);
       setSquad(null);
       setSteamProfile(null);
+      setNickname("");
       getJson("/api/recent/", { ttl: 15000 })
         .then((j) => setRecent(j.items || []))
         .catch(() => {});
@@ -1086,11 +1097,11 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     onChange={setNickname}
                     onPick={go}
                     onEnter={searchHome}
-                    placeholder={hero.placeholder}
+                    placeholder={typedExample ? `${t("home.eg")} ${typedExample}` : hero.placeholder}
                     label={hero.placeholder}
                   />
                   <button onClick={searchHome} disabled={loading}>
-                    {loading ? "..." : hero.search}
+                    {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : hero.search}
                   </button>
                 </div>
               </div>
@@ -1191,7 +1202,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     <button className="act-btn" onClick={addCompareSlot}>+ Add player</button>
                   )}
                   <button className="btn-primary" onClick={runCompare} disabled={loading}>
-                    {loading ? "..." : "Compare"}
+                    {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Compare"}
                   </button>
                 </div>
               </>
@@ -1210,7 +1221,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     onKeyDown={(e) => e.key === "Enter" && runSquad()}
                   />
                   <button onClick={runSquad} disabled={loading}>
-                    {loading ? "..." : "Search"}
+                    {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Search"}
                   </button>
                 </div>
               </>
@@ -1374,7 +1385,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                     onWrapped={() => setShowWrapped(true)}
                   />
                   {(aiLoading || roastLoading) && (
-                    <span className="sh-spinner" role="status" aria-label={t("ph.generating")} />
+                    <span className="loading loading-infinity loading-sm sh-gen-loading" role="status" aria-label={t("ph.generating")} />
                   )}
                 </span>
               </PlayerHeader>

@@ -9,12 +9,9 @@ export default function Nemeses({ nemeses, onPick }) {
   return (
     <div className="panel">
       <div className="panel-head">
-        <div className="panel-ic" style={{
-          background: "linear-gradient(135deg, rgba(255,92,122,0.2), rgba(255,176,32,0.08))",
-          borderColor: "rgba(255,92,122,0.35)", color: "var(--loss)",
-        }}>
+        <div className="panel-ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M14.5 3.5 20 9l-2 2-1-1-6.5 6.5a2.1 2.1 0 0 1-3-3L14 7l-1-1 1.5-2.5ZM4 20l4-4M8 8l-4 4 3 3" />
+            <path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2" />
           </svg>
         </div>
         <div className="panel-title">Nemeses</div>

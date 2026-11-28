@@ -92,7 +92,7 @@ export default function Competitions({ onPick }) {
           onKeyDown={(e) => e.key === "Enter" && load(q.trim())}
         />
         <button onClick={() => load(q.trim())} disabled={loading}>
-          {loading ? "..." : "Search"}
+          {loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Search"}
         </button>
       </div>
 

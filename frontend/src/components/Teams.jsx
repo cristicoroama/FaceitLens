@@ -69,7 +69,7 @@ export default function Teams({ onPick }) {
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && search()}
         />
-        <button onClick={search} disabled={loading}>{loading ? "..." : "Search"}</button>
+        <button onClick={search} disabled={loading}>{loading ? <span className="loading loading-infinity loading-md" aria-label="Loading" /> : "Search"}</button>
       </div>
 
       {error && <div className="state error">{error}</div>}
@@ -125,7 +125,7 @@ export default function Teams({ onPick }) {
                       {c.members != null && <span>{Number(c.members).toLocaleString()} members</span>}
                     </div>
                   </div>
-                  {c.faceit_url && <span className="m2-chev">↗</span>}
+                  {c.faceit_url && <span className="m2-chev"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg></span>}
                 </>
               );
               return c.faceit_url ? (

@@ -1,0 +1,25 @@
+html .panel {
+  background: var(--bg-elev) !important; border: 1px solid var(--border) !important;
+  border-radius: 14px !important; box-shadow: 0 4px 18px rgba(0, 0, 0, .18) !important;
+  padding: 22px 26px;
+}
+html .panel-title { font-size: 20px; font-weight: 700; letter-spacing: 0; }
+html .panel-head { margin-bottom: 18px; }
+html .dtable { border-collapse: separate; border-spacing: 0; }
+html .dtable thead th {
+  background: var(--bg-elev-3); color: var(--text); font-size: var(--fs-sm); font-weight: 700;
+  padding: 14px 16px; border-bottom: 0;
+}
+html .dtable thead th:first-child { border-radius: 12px 0 0 12px; }
+html .dtable thead th:last-child { border-radius: 0 12px 12px 0; }
+html .dtable td { padding: 14px 16px; }
+html .cm-seg {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 0; overflow: hidden;
+}
+html .cm-seg button { border-radius: 0; padding: 10px 16px; font-size: var(--fs-sm); border-left: 1px solid var(--border); }
+html .cm-seg button:first-child { border-left: 0; }
+html .cm-seg button.on { background: var(--bg-elev-3); color: var(--text); }
+html .cm-select, html .cm-input, html .map-filter, html .lb-controls select, html .fb-select, html .am-filters select, html .ov-filters select {
+  background-color: var(--bg-elev-3) !important; border: 1px solid var(--border) !important;
+  border-radius: 6px !important; color: var(--text) !important;
+}

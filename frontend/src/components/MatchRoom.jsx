@@ -276,10 +276,10 @@ function AwardFace({ p, onPick, size = 32 }) {
   );
 }
 
-function AwardCard({ label, award, format, onPick, tone, icon }) {
+function AwardCard({ label, award, format, onPick, tone, icon, kind }) {
   if (!award?.player) return null;
   return (
-    <div className={`card mr-aw-card${tone ? ` ${tone}` : ""}`}>
+    <div className={`card mr-aw-card${tone ? ` ${tone}` : ""}${kind ? ` k-${kind}` : ""}`}>
       <div className="card-body">
         <span className="mr-aw-ic" aria-hidden="true">{icon}</span>
         <AwardFace p={award.player} onPick={onPick} />
@@ -309,24 +309,29 @@ function Awards({ awards, onPick }) {
       {mvp?.player && (
         <div className="card mr-aw-mvp">
           <div className="card-body">
-          <span className="mr-aw-mvp-tag">{Icon.trophy} Player of the match</span>
-          <AwardFace p={mvp.player} onPick={onPick} size={52} />
-          <div className="mr-aw-mvp-stats">
-            <span><b>{mvp.value.toFixed(2)}</b><small>HLTV 2.0 est.</small></span>
-            <span><b>{mvp.player.match?.kills ?? "—"}/{mvp.player.match?.deaths ?? "—"}/{mvp.player.match?.assists ?? "—"}</b><small>K/D/A</small></span>
-            <span><b>{mvp.player.match?.adr ?? "—"}</b><small>ADR</small></span>
-            <span><b>{mvp.player.match?.hs != null ? `${mvp.player.match.hs}%` : "—"}</b><small>HS</small></span>
+          <div className="mr-mvp-left">
+            <span className="mr-mvp-tile" aria-hidden="true">{Icon.trophy}</span>
+            <div className="mr-mvp-id">
+              <span className="badge badge-warning badge-soft">Player of the match</span>
+              <AwardFace p={mvp.player} onPick={onPick} size={44} />
+            </div>
+          </div>
+          <div className="mr-mvp-stats">
+            <div className="mr-mvp-stat"><small>HLTV 2.0 est.</small><b>{mvp.value.toFixed(2)}</b></div>
+            <div className="mr-mvp-stat"><small>K / D / A</small><b>{mvp.player.match?.kills ?? "—"}/{mvp.player.match?.deaths ?? "—"}/{mvp.player.match?.assists ?? "—"}</b></div>
+            <div className="mr-mvp-stat"><small>ADR</small><b>{mvp.player.match?.adr ?? "—"}</b></div>
+            <div className="mr-mvp-stat"><small>HS</small><b>{mvp.player.match?.hs != null ? `${mvp.player.match.hs}%` : "—"}</b></div>
           </div>
           </div>
         </div>
       )}
 
       <div className="mr-aw-grid">
-        <AwardCard label="Most kills" award={kills} onPick={onPick}
+        <AwardCard kind="k" label="Most kills" award={kills} onPick={onPick}
                    icon={Icon.crosshair} format={(a) => Math.round(a.value)} />
-        <AwardCard label="Most damage" award={damage} onPick={onPick}
+        <AwardCard kind="d" label="Most damage" award={damage} onPick={onPick}
                    icon={Icon.fire} format={(a) => Math.round(a.value).toLocaleString()} />
-        <AwardCard label="Best KAST" award={kast} onPick={onPick}
+        <AwardCard kind="s" label="Best KAST" award={kast} onPick={onPick}
                    icon={Icon.shieldCheck} format={(a) => `${Math.round(a.value)}%`} />
         <AwardCard label="Above their average" award={overperformer} onPick={onPick}
                    tone="up" icon={Icon.graphUpArrow} format={swing} />
@@ -557,7 +562,7 @@ function Scoreboard({ team, side, onPick, view = "general" }) {
       <div className="mr-sb-head">
         <span className={`mr-sb-score${team.win ? " win" : ""}`}>{team.score ?? "—"}</span>
         <span className="mr-sb-name">{team.name}</span>
-        {team.win && <span className="mr-sb-win">{Icon.trophy} Winner</span>}
+        {team.win && <span className="badge badge-success badge-soft mr-sb-winb">{Icon.trophy} Winner</span>}
         {(team.half1 != null || team.half2 != null) && (
           <span className="mr-sb-halves">
             <b>{team.half1 ?? "—"}</b> first · <b>{team.half2 ?? "—"}</b> second
@@ -1130,8 +1135,8 @@ export default function MatchRoom({ onPick }) {
                   </span>
                 )}
                 {calledIt != null && (
-                  <span className={`mr-predict-verdict ${calledIt ? "hit" : "miss"}`}>
-                    {calledIt ? "called it" : "upset"}
+                  <span className={`badge ${calledIt ? "badge-success" : "badge-error"} badge-soft mr-predict-verdict-b`}>
+                    {calledIt ? "Called it" : "Upset"}
                   </span>
                 )}
               </div>

@@ -90,22 +90,26 @@ export default function ProfileSidebar({ player, onPick, onTab, gameView = "cs2"
 
       {mates.length > 0 && gameView !== "csgo" && (
         <Card title={t("psb.topMates")} more={seeAll("teammates", t("psb.topMates"))}>
-          {mates.map((m) => (
-            <button
-              type="button"
-              className={`psb-row sh-psb-rowbtn ${onPick ? "clickable" : ""}`}
-              key={m.nickname}
-              onClick={onPick ? () => onPick(m.nickname) : undefined}
-              disabled={!onPick}
-            >
-              <span className="psb-name" title={m.nickname}>{m.nickname}</span>
-              <span className="psb-figs">
-                <span className="psb-n">{m.games ?? m.matches}</span>
-                <span className={`psb-wr ${m.win_rate >= 50 ? "pos" : "neg"}`}>{m.win_rate}%</span>
-              </span>
-              <Bar pct={m.win_rate} tone={m.win_rate >= 50 ? "pos" : "neg"} />
-            </button>
-          ))}
+          <ul className="dlist">
+            {mates.map((m) => (
+              <li className="dlist-row" key={m.nickname}>
+                {m.avatar
+                  ? <img className="dlist-av" src={m.avatar} alt="" loading="lazy" />
+                  : <span className="dlist-av dlist-av-empty" aria-hidden="true">{m.nickname.slice(0, 1).toUpperCase()}</span>}
+                <div className="dlist-main">
+                  <div className="dlist-name" title={m.nickname}>{m.nickname}</div>
+                  <div className="dlist-sub">
+                    {m.games ?? m.matches} matches · <span className={m.win_rate >= 50 ? "pos" : "neg"}>{m.win_rate}% WR</span>
+                  </div>
+                </div>
+                {onPick && (
+                  <button type="button" className="dlist-btn" onClick={() => onPick(m.nickname)} aria-label={`Open ${m.nickname}`}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
         </Card>
       )}
 
