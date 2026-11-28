@@ -112,6 +112,23 @@ function PS({ label, value, tone, title }) {
   );
 }
 
+function playtime(player, t, lang) {
+  const real = player.steam?.hours_cs2;
+  if (real != null && real > 0) {
+    return { value: `${real.toLocaleString(lang)} h`, label: t("ph.playtime"), title: t("ph.playtimeReal"), est: false };
+  }
+  const csgo = (player.game_history || []).find((g) => g.game === "csgo")?.matches;
+  const matches = (Number(player.stats?.matches) || 0) + (Number(csgo) || 0);
+  if (!matches) return null;
+  const est = Math.round((matches * 45) / 60);
+  return {
+    value: `~${est.toLocaleString(lang)} h`,
+    label: t("ph.playtimeEst"),
+    title: t("ph.playtimeEstTitle", { n: matches.toLocaleString(lang) }),
+    est: true,
+  };
+}
+
 const viewCache = new Map();
 
 function usePlayerViews(id, nick) {
@@ -135,6 +152,7 @@ function usePlayerViews(id, nick) {
 
 export default function PlayerHeader({ player, children, onRefresh, refreshing, lang = DEFAULT_LOCALE }) {
   const views = usePlayerViews(player.player_id, player.nickname);
+  const hours = playtime(player, t, lang);
   const t = makeT(lang);
   const s = player.stats || {};
   // The API's faceit_url is the reliable one (it survives odd nicknames);
@@ -262,7 +280,6 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
                 rel="noopener noreferrer"
                 title={t("ph.proTitle")}
               >
-                <b>PRO</b>
                 {player.pro.team && teamLogo({ name: player.pro.team }) && (
                   <img src={teamLogo({ name: player.pro.team })} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                 )}
@@ -318,6 +335,15 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
               <span className="ph-age" title={t("ph.created", { date: age.full })}>
                 {t("ph.since", { when: age.when })}
                 <i>{age.age}</i>
+              </span>
+            )}
+            {hours && (
+              <span className="ph-hours" title={hours.title}>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" />
+                </svg>
+                {hours.label} <b>{hours.value}</b>
+                {hours.est && <span className="scard-info" tabIndex={0} aria-label={hours.title}>i</span>}
               </span>
             )}
             {views > 0 && (
