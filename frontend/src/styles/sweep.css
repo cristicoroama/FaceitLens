@@ -19,3 +19,12 @@
 }
 .md-link:hover { background: var(--bg-elev-2); border-color: var(--border-hi); }
 .md-link svg { width: 13px; height: 13px; opacity: .8; }
+
+.tb-btn.notif-trigger {
+  position: relative; background: transparent; border-color: transparent; padding: 0 9px;
+  color: var(--text-dim);
+}
+.tb-btn.notif-trigger:hover { background: var(--bg-elev-2); border-color: transparent; color: var(--text); box-shadow: none; transform: none; }
+.notif-trigger .notif-dot { position: absolute; top: 3px; right: 2px; }
+.tn-theme { color: var(--text-dim); }
+.tn-theme:hover { color: var(--text); }
