@@ -5616,7 +5616,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .lb-tab:hover { color: var(--text); background: var(--bg-elev-2); }
 .lb-tab.on {
   color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
 }
 
 .lb-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }

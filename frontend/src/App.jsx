@@ -167,10 +167,10 @@ function buildNav(t, lang, flags = {}) {
   return [
     { label: t("nav.leaderboards"), items: [
       item("leaderboard", "/leaderboard/EU", t("nav.europe"), Icon.trophy, t("hint.europe")),
-      item("leaderboard:NA", "/leaderboard/NA", t("nav.northAmerica"), Icon.award),
-      item("leaderboard:SA", "/leaderboard/SA", t("nav.southAmerica"), Icon.barChartLine),
-      item("leaderboard:SEA", "/leaderboard/SEA", t("nav.southeastAsia"), Icon.graphUpArrow),
-      item("leaderboard:OCE", "/leaderboard/OCE", t("nav.oceania"), Icon.tags),
+      item("leaderboard:NA", "/leaderboard/NA", t("nav.northAmerica"), Icon.trophy),
+      item("leaderboard:SA", "/leaderboard/SA", t("nav.southAmerica"), Icon.trophy),
+      item("leaderboard:SEA", "/leaderboard/SEA", t("nav.southeastAsia"), Icon.trophy),
+      item("leaderboard:OCE", "/leaderboard/OCE", t("nav.oceania"), Icon.trophy),
       item("leaderboard:map", "/leaderboard/map", t("nav.worldMap"), Icon.globe, t("hint.worldMap")),
     ]},
     { label: t("nav.tools"), sections: [
