@@ -11,6 +11,9 @@ import "./styles/shell.css";
 import "./styles/badges.css";
 import "./styles/ui-kit.css";
 import "./styles/dashstack.css";
+import "./styles/theme-dashstack.css";
+
+if (!location.pathname.startsWith("/overlay/")) document.documentElement.classList.add("ds");
 
 /* Every route exists once per language: /faq, /ru/faq, /pl/faq, /uk/faq.
    Generated rather than written out, because four copies of six routes drift
