@@ -151,9 +151,9 @@ function usePlayerViews(id, nick) {
 }
 
 export default function PlayerHeader({ player, children, onRefresh, refreshing, lang = DEFAULT_LOCALE }) {
+  const t = makeT(lang);
   const views = usePlayerViews(player.player_id, player.nickname);
   const hours = playtime(player, t, lang);
-  const t = makeT(lang);
   const s = player.stats || {};
   // The API's faceit_url is the reliable one (it survives odd nicknames);
   // fall back to building it so older cached payloads still get a link.
