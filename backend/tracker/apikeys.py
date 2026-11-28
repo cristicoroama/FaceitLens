@@ -1,5 +1,6 @@
 import functools
 import os
+import re
 
 from django.core.cache import cache
 from django.db.models import F
@@ -24,13 +25,24 @@ SITE_ORIGINS = {
 }
 
 
+_PREVIEW = os.environ.get("PREVIEW_ORIGIN_REGEX", "").strip()
+PREVIEW_RE = re.compile(_PREVIEW) if _PREVIEW else None
+
+
+def _is_preview(origin):
+    return bool(PREVIEW_RE and origin and PREVIEW_RE.fullmatch(origin))
+
+
 def _from_own_site(request):
     origin = (request.META.get("HTTP_ORIGIN") or "").strip().rstrip("/")
     if origin:
-        return origin in SITE_ORIGINS
+        return origin in SITE_ORIGINS or _is_preview(origin)
     referer = (request.META.get("HTTP_REFERER") or "").strip()
     if referer:
-        return any(referer.startswith(o + "/") or referer == o for o in SITE_ORIGINS)
+        if any(referer.startswith(o + "/") or referer == o for o in SITE_ORIGINS):
+            return True
+        m = re.match(r"^(https?://[^/]+)", referer)
+        return bool(m and _is_preview(m.group(1)))
     return False
 
 

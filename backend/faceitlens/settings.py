@@ -91,6 +91,10 @@ if _cors:
 else:
     CORS_ALLOW_ALL_ORIGINS = True
 
+PREVIEW_ORIGIN_REGEX = os.environ.get("PREVIEW_ORIGIN_REGEX", "").strip()
+if PREVIEW_ORIGIN_REGEX:
+    CORS_ALLOWED_ORIGIN_REGEXES = [PREVIEW_ORIGIN_REGEX]
+
 # Sessions must ride along on fetch() calls from the frontend (Sign in with
 # Steam).
 CORS_ALLOW_CREDENTIALS = True
