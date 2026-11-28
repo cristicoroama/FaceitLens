@@ -37,16 +37,16 @@
 :root {
   color-scheme: dark;
   /* surfaces — a disciplined 4-step ramp, warm-neutral not blue */
-  --bg: #0b1120;
-  --bg-rgb: 11, 17, 32;
-  --bg-elev: #111a2d;
-  --bg-elev-2: #172138;
-  --bg-elev-3: #1f2b46;
-  --border: #1f2a42;
-  --border-hi: #2d3b5a;
+  --bg: #1b2431;
+  --bg-rgb: 27, 36, 49;
+  --bg-elev: #273142;
+  --bg-elev-2: #2e394b;
+  --bg-elev-3: #323d4e;
+  --border: #313d4f;
+  --border-hi: #3e4c62;
   /* text */
   --text: #f2f2f5;
-  --text-dim: #8c96ab;
+  --text-dim: #a3aec2;
   /* brand — ONE accent. If it's on everything, it emphasises nothing. */
   --accent: #ff6a21;
   --accent-soft: #ff9257;
