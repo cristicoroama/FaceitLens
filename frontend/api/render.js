@@ -243,7 +243,7 @@ export default async function handler(req, res) {
       { label: F.matches, value: s.matches },
       { label: F.form, value: player.form },
       { label: F.peakElo, value: player.elo_extremes?.high },
-      { label: F.ranking, value: player.ranking },
+      { label: F.ranking, value: player.ranking || null },
       { label: F.region, value: player.region },
       {
         label: F.country,
