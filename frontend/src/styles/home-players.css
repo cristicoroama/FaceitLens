@@ -1,4 +1,4 @@
-.hp-chip { display: inline-flex; align-items: center; gap: 7px; }
+.recent-chip.hp-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px; }
 .hp-chip .flag-icon, .hp-pop .flag-icon { width: 18px !important; height: 12px; object-fit: cover; border-radius: 2px; flex: 0 0 auto; }
 
 .hp-label { color: var(--accent); }

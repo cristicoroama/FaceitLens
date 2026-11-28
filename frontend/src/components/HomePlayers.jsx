@@ -27,8 +27,11 @@ export function useMiniPlayers(nicks) {
 export function PlayerChip({ nick, info, onPick }) {
   return (
     <button className="recent-chip hp-chip" onClick={() => onPick(nick)}>
-      {info?.country && <Flag country={info.country} size={16} />}
+      {info?.avatar
+        ? <img className="hp-av" src={info.avatar} alt="" loading="lazy" />
+        : <span className="hp-av hp-av-empty" aria-hidden="true">{nick.slice(0, 1).toUpperCase()}</span>}
       <span>{nick}</span>
+      {info?.country && <Flag country={info.country} size={16} />}
       {info?.level ? <FaceitLevel level={info.level} size={18} /> : null}
     </button>
   );
