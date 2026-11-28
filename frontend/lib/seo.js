@@ -272,9 +272,10 @@ function renderFacts(facts) {
  * Used for the per-map block, which is a second subject rather than more
  * attributes of the first.
  */
-function renderSection({ heading, items, facts } = {}) {
+function renderSection({ heading, items, facts, text } = {}) {
   if (!heading) return "";
   let out = `<section class="seo-section"><h2>${escapeHtml(heading)}</h2>`;
+  if (text) out += `<p>${escapeHtml(text)}</p>`;
   if (facts && facts.length) out += renderFacts(facts);
   if (items && items.length) {
     out +=

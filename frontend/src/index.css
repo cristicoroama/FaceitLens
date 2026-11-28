@@ -37,15 +37,16 @@
 :root {
   color-scheme: dark;
   /* surfaces — a disciplined 4-step ramp, warm-neutral not blue */
-  --bg: #0a0a0c;
-  --bg-elev: #121216;
-  --bg-elev-2: #1a1a20;
-  --bg-elev-3: #24242c;
-  --border: #26262e;
-  --border-hi: #34343e;
+  --bg: #0b1120;
+  --bg-rgb: 11, 17, 32;
+  --bg-elev: #111a2d;
+  --bg-elev-2: #172138;
+  --bg-elev-3: #1f2b46;
+  --border: #1f2a42;
+  --border-hi: #2d3b5a;
   /* text */
   --text: #f2f2f5;
-  --text-dim: #8a8a96;
+  --text-dim: #8c96ab;
   /* brand — ONE accent. If it's on everything, it emphasises nothing. */
   --accent: #ff6a21;
   --accent-soft: #ff9257;
@@ -588,16 +589,16 @@ a { color: inherit; }
 .main.is-home::before {
   background-image: image-set(url("/hero-sm.webp") 1x, url("/hero.webp") 2x);
   background-repeat: no-repeat;
-  background-position: right center;
+  background-position: center 35%;
   background-size: cover;
-  opacity: 0.55;
+  opacity: 0.6;
   /* Fade out on every edge so it never ends on a hard line. */
   -webkit-mask-image:
     linear-gradient(to bottom, transparent 0%, var(--black) 18%, var(--black) 58%, transparent 100%),
-    linear-gradient(to right, transparent 0%, var(--black) 38%, var(--black) 88%, transparent 100%);
+    linear-gradient(to right, transparent 0%, var(--black) 14%, var(--black) 86%, transparent 100%);
   mask-image:
     linear-gradient(to bottom, transparent 0%, var(--black) 18%, var(--black) 58%, transparent 100%),
-    linear-gradient(to right, transparent 0%, var(--black) 38%, var(--black) 88%, transparent 100%);
+    linear-gradient(to right, transparent 0%, var(--black) 14%, var(--black) 86%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -4336,7 +4337,7 @@ i.pg-hit, i.pg-close { display: inline-block; width: 12px; height: 12px; border-
    where the map art is actually worth seeing. */
 .mr-banner.has-art::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10, 10, 12, 0.72) 0%, rgba(10, 10, 12, 0.3) 45%, rgba(10, 10, 12, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.72) 0%, rgba(var(--bg-rgb), 0.3) 45%, rgba(var(--bg-rgb), 0.8) 100%);
 }
 .mr-banner-top, .mr-banner-score { position: relative; z-index: 1; }
 .mr-banner-top {
@@ -6321,7 +6322,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 
 .ovl-msg {
   padding: 14px 18px; border-radius: var(--r-sm);
-  background: rgba(10, 10, 12, 0.85);
+  background: rgba(var(--bg-rgb), 0.85);
   color: #ff9c9c; font-size: var(--fs-sm); font-weight: 600;
 }
 
@@ -6637,7 +6638,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .mr-map-score {
   display: inline-flex; align-items: baseline; gap: 2px;
   padding: 2px 8px; border-radius: var(--r-pill);
-  background: rgba(10, 10, 12, 0.55); border: 1px solid var(--border);
+  background: rgba(var(--bg-rgb), 0.55); border: 1px solid var(--border);
   font-family: var(--font-mono); font-size: var(--fs-2xs); font-variant-numeric: tabular-nums;
   color: var(--text-dim);
 }

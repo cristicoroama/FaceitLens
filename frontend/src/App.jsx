@@ -22,6 +22,7 @@ import ProfileTabs from "./components/ProfileTabs.jsx";
 import SearchInput from "./components/SearchInput.jsx";
 import { PlayerChip, PopularPlayers, useMiniPlayers } from "./components/HomePlayers.jsx";
 import DiscordToast from "./components/DiscordToast.jsx";
+import { Glance, MapCards, AboutPlayer } from "./components/ProfileGlance.jsx";
 import useTypewriter from "./hooks/useTypewriter.js";
 
 const SEARCH_EXAMPLES = [
@@ -999,6 +1000,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
       default:
         return (
           <>
+            <Glance player={data} lang={lang} />
             <OverviewGrid
               data={data}
               maps={data.maps_played}
@@ -1008,9 +1010,11 @@ export default function App({ lang = DEFAULT_LOCALE }) {
             <InsightsTeaser insights={data.insights} onOpen={() => goToTab("season")} />
             <SkillRatings skills={data.skills} />
             <StatPanels stats={data.stats} recent={data.recent_roles} />
+            <MapCards player={data} />
             {eloSeries.length > 0 && <Lazy tall><EloChart series={eloSeries} /></Lazy>}
             <EloProjector elo={data.elo} winRate={data.stats?.win_rate} />
             <PlayerTeams nickname={data.nickname} />
+            <AboutPlayer player={data} />
           </>
         );
     }
