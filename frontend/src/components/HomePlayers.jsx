@@ -29,6 +29,7 @@ export function PlayerChip({ nick, info, onPick }) {
     <button className="recent-chip hp-chip" onClick={() => onPick(nick)}>
       {info?.country && <Flag country={info.country} size={16} />}
       <span>{nick}</span>
+      {info?.level ? <FaceitLevel level={info.level} size={18} /> : null}
     </button>
   );
 }

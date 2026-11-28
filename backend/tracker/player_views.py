@@ -8,7 +8,7 @@ from django.utils import timezone
 from . import faceit, privacy
 from .analytics import _is_bot, visitor_hash
 from .apikeys import SITE_ORIGINS
-from .models import PlayerView, PlayerViewDay
+from .models import PlayerView, PlayerViewDay, TrackedPlayer
 
 FEATURED = ["donk666", "ZywOo", "m0NESY", "ropz", "akkaman321", "NiKo", "Twistzz", "sh1ro", "XANTARES", "jL"]
 POPULAR_SIZE = 10
@@ -36,6 +36,10 @@ def record(request, data):
         return 0
     try:
         if _from_browser(request):
+            if nick and cache.add(f"lsb:{pid}", 1, 60):
+                TrackedPlayer.objects.update_or_create(
+                    player_id=pid, defaults={"nickname": nick, "last_searched": timezone.now()},
+                )
             day = timezone.localdate()
             vh = visitor_hash(request, day)
             if cache.add(f"pv:{day.isoformat()}:{pid}:{vh}", 1, 36 * 60 * 60):

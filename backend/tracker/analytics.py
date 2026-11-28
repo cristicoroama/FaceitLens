@@ -24,6 +24,7 @@ SKIP_ROUTE_PREFIXES = ("api/allstar/webhook", "insights", "admin")
 BOT_MARKERS = (
     "bot", "crawler", "spider", "slurp", "curl/", "wget/", "python-requests",
     "go-http-client", "axios/", "headlesschrome", "monitor", "uptime",
+    "googleother", "google-inspectiontool", "lighthouse", "preview", "facebookexternalhit", "node",
 )
 SALT_TTL = 36 * 60 * 60
 

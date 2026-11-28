@@ -4040,7 +4040,7 @@ def build_player_summary(nickname):
         from .models import TrackedPlayer, EloSnapshot, NicknameHistory
         TrackedPlayer.objects.update_or_create(
             player_id=player_id,
-            defaults={"nickname": player.get("nickname"), "last_searched": timezone.now()},
+            defaults={"nickname": player.get("nickname")},
         )
         if player.get("nickname"):
             NicknameHistory.objects.get_or_create(

@@ -219,11 +219,19 @@ def build_searched(limit=12):
         if pid not in names:
             continue
         elo = elos.get(pid)
+        level = _level_for(elo) if elo else None
+        if not elo:
+            try:
+                from .player_views import mini
+                m = mini(names[pid])
+                elo, level = m.get("elo"), m.get("level")
+            except Exception:
+                pass
         out.append({
             "nickname": names[pid],
             "searched_at": at.isoformat(),
             "elo": elo,
-            "level": _level_for(elo) if elo else None,
+            "level": level,
         })
         if len(out) >= limit:
             break
