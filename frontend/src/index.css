@@ -1676,7 +1676,7 @@ a { color: inherit; }
 }
 .lb-controls input:focus { border-color: rgba(var(--accent-rgb), 0.6); box-shadow: var(--glow); }
 .lb-controls button {
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   color: var(--on-accent); border: none;
   border-radius: var(--r-sm); padding: 0 20px; font-family: var(--font-display); font-weight: 700;
   text-transform: uppercase; cursor: pointer;
@@ -2396,7 +2396,7 @@ a { color: inherit; }
 }
 .game-submit input:focus { border-color: rgba(var(--accent-rgb), 0.6); }
 .game-submit button {
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   color: var(--on-accent); border: none;
   border-radius: var(--r-sm); padding: 0 22px; font-family: var(--font-display); font-weight: 700;
   text-transform: uppercase; cursor: pointer;
@@ -2422,7 +2422,7 @@ a { color: inherit; }
 }
 .xh-code input:focus { border-color: rgba(var(--accent-rgb), 0.6); }
 .xh-code button, .xh-mini {
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   color: var(--on-accent); border: none;
   border-radius: var(--r-sm); padding: 0 16px; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs);
   text-transform: uppercase; cursor: pointer;
@@ -2926,7 +2926,7 @@ body, .topnav, .card, .squad-row, .rank-card,
 /* ---- HERO v2: avatar gradient ring + stat strip + embedded progress ---- */
 .ph-avatar::before {
   content: ""; position: absolute; inset: -4px; border-radius: var(--r-xl); z-index: -1;
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   opacity: 0.9;
   animation: logoPulse 4s ease-in-out infinite;
 }
@@ -4823,7 +4823,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .btn:hover { border-color: var(--border-hi); background: var(--bg-elev-2); transform: translateY(-1px); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn.primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   border-color: transparent; color: var(--on-accent);
   box-shadow: var(--shadow-sm);
 }
@@ -4869,7 +4869,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .ps-avatar-ph {
   width: 100%; height: 100%; display: grid; place-items: center;
   font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft)); color: var(--on-accent);
+  background: var(--accent); color: var(--on-accent);
 }
 .ps-avatar.busy img { opacity: 0.4; }
 .ps-avatar-spin {
@@ -4956,7 +4956,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
   background: var(--text-dim); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease;
 }
 .ps-toggle input:checked + .ps-toggle-track {
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft)); border-color: transparent;
+  background: var(--accent); border-color: transparent;
 }
 .ps-toggle input:checked + .ps-toggle-track .ps-toggle-thumb {
   transform: translateX(18px); background: var(--white);
@@ -4993,7 +4993,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .pp-avatar-ph {
   width: 100%; height: 100%; display: grid; place-items: center;
   font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft)); color: var(--on-accent);
+  background: var(--accent); color: var(--on-accent);
 }
 .pp-meta { flex: 1; min-width: 0; }
 .pp-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -5099,7 +5099,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .ep-range:hover { color: var(--text); }
 .ep-range.on {
   color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
 }
 
 .ep-stats {
@@ -5258,7 +5258,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .wn-pop-badge {
   width: 46px; height: 46px; border-radius: var(--r-md); flex-shrink: 0;
   display: grid; place-items: center; font-size: var(--fs-xl);
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   color: var(--on-accent);
   box-shadow: var(--shadow-sm);
 }
@@ -5281,7 +5281,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
   padding: 0 4px; border-radius: var(--r-pill);
   display: grid; place-items: center;
   font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   color: var(--on-accent); border: 2px solid var(--bg);
   animation: wnBellPulse 2.4s ease-in-out infinite;
 }
@@ -5504,7 +5504,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 }
 .fb-vote.on {
   color: var(--on-accent); border-color: transparent;
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
 }
 .fb-vote.locked { cursor: not-allowed; opacity: 0.65; }
 
@@ -5560,7 +5560,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .fb-staff-tag {
   font-size: var(--fs-2xs); font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
   padding: 2px 7px; border-radius: var(--r-pill); color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
 }
 .fb-comment-time { font-size: var(--fs-2xs); color: var(--text-dim); }
 .fb-comment-body { font-size: var(--fs-sm); line-height: 1.6; color: var(--text-dim); white-space: pre-wrap; margin-top: 3px; }
@@ -5568,7 +5568,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .fb-av { border-radius: var(--r-sm); object-fit: cover; flex-shrink: 0; }
 .fb-av.ph {
   display: grid; place-items: center; font-size: var(--fs-2xs); font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  background: var(--accent);
   color: var(--on-accent);
 }
 

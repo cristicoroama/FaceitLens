@@ -12,6 +12,7 @@ import "./styles/badges.css";
 import "./styles/ui-kit.css";
 import "./styles/dashstack.css";
 import "./styles/theme-dashstack.css";
+import "./styles/sweep.css";
 
 try {
   if (!location.pathname.startsWith("/overlay/") && localStorage.getItem("fl_theme") === "light") {

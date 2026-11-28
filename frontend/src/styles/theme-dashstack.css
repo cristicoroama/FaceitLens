@@ -54,14 +54,11 @@ html .section-title { text-transform: none; letter-spacing: 0; font-size: 22px; 
 html .ov-grid { gap: 20px; }
 html .ov-card { padding: 18px 18px 16px; }
 html .ov-card:hover { translate: 0 -2px; border-color: var(--border-hi) !important; }
-html .ov-ic {
-  top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 14px; opacity: 1;
-  background: rgba(var(--accent-rgb), .12); color: var(--accent);
-}
+html .ov-ic { top: 18px; right: 18px; width: auto; height: auto; background: none; color: var(--text); opacity: .7; }
 html .ov-ic svg { width: 22px; height: 22px; }
 html .ov-card-label {
   color: color-mix(in srgb, var(--text) 82%, transparent); font-size: var(--fs-lg); font-weight: 600;
-  text-transform: none; letter-spacing: normal; padding-right: 56px;
+  text-transform: none; letter-spacing: normal; padding-right: 32px;
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
 }
 html .ov-card-label .ov-window { margin-left: 0; background: var(--bg-elev-3); color: var(--text-dim); }
