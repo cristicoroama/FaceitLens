@@ -6,34 +6,6 @@
 .panel-title { font-size: 20px; font-weight: 700; letter-spacing: 0; }
 .panel-head { margin-bottom: 18px; }
 
-.ov-grid { gap: 20px; }
-.ov-card {
-  --tile: #8280ff;
-  background: var(--bg-elev) !important; border: 1px solid var(--border) !important;
-  border-radius: 14px !important; box-shadow: 0 4px 18px rgba(0, 0, 0, .18) !important;
-  padding: 18px 18px 16px;
-}
-.ov-card:nth-child(5n + 2) { --tile: #fec53d; }
-.ov-card:nth-child(5n + 3) { --tile: #4ad991; }
-.ov-card:nth-child(5n + 4) { --tile: #ff9066; }
-.ov-card:nth-child(5n + 5) { --tile: #4880ff; }
-.ov-card:hover { translate: 0 -2px; border-color: var(--border-hi) !important; }
-.ov-ic {
-  top: 16px; right: 16px; width: 56px; height: 56px; border-radius: 18px; opacity: 1;
-  background: var(--tile); color: #fff;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--tile) 30%, transparent);
-}
-.ov-ic svg { width: 26px; height: 26px; }
-.ov-card-label {
-  color: color-mix(in srgb, var(--text) 82%, transparent); font-size: var(--fs-lg); font-weight: 600;
-  text-transform: none; letter-spacing: normal; padding-right: 64px;
-  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-}
-.ov-card-label .ov-window { margin-left: 0; background: var(--bg-elev-3); color: var(--text-dim); }
-.ov-card-value { font-size: 28px; font-weight: 700; letter-spacing: .5px; margin: 14px 0 16px; display: flex; align-items: center; gap: 8px; }
-.ov-card-subs { border-top: 1px solid var(--border); padding-top: 12px; gap: 8px; }
-.ov-sub { font-size: var(--fs-sm); }
-
 .dtable { border-collapse: separate; border-spacing: 0; }
 .dtable thead th {
   background: var(--bg-elev-3); color: var(--text); font-size: var(--fs-sm); font-weight: 700;

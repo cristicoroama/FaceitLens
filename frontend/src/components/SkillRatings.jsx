@@ -10,8 +10,6 @@
  * like the player is bad at something instead of unmeasured.
  */
 
-import { Gauge, Radar, TierLegend } from "./SkillViz.jsx";
-
 function band(score) {
   if (score >= 65) return "high";
   if (score >= 40) return "mid";
@@ -53,14 +51,6 @@ export default function SkillRatings({ skills }) {
         <div className={`sr-overall ${band(skills.overall)}`}>
           {skills.overall}<span>/100</span>
         </div>
-      </div>
-
-      <div className="sv-hero">
-        <div>
-          <Gauge value={skills.overall} />
-          <TierLegend value={skills.overall} />
-        </div>
-        {skills.rated >= 3 && <Radar ratings={skills.ratings} />}
       </div>
 
       <div className="sr-bars">
