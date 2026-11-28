@@ -32,7 +32,7 @@ export function PlayerChip({ nick, info, onPick }) {
         : <span className="hp-av hp-av-empty" aria-hidden="true">{nick.slice(0, 1).toUpperCase()}</span>}
       <span>{nick}</span>
       {info?.country && <Flag country={info.country} size={16} />}
-      {info?.level ? <FaceitLevel level={info.level} size={18} /> : null}
+      {info?.level ? <FaceitLevel level={info.level} size={24} /> : null}
     </button>
   );
 }
@@ -62,7 +62,7 @@ export function PopularPlayers({ lang, onPick, label }) {
             {p.avatar ? <img className="hp-av" src={p.avatar} alt="" loading="lazy" /> : <span className="hp-av hp-av-empty" aria-hidden="true">{p.nickname.slice(0, 1).toUpperCase()}</span>}
             <span className="hp-name">{p.nickname}</span>
             {p.country && <Flag country={p.country} size={15} />}
-            {p.level ? <FaceitLevel level={p.level} size={18} /> : null}
+            {p.level ? <FaceitLevel level={p.level} size={24} /> : null}
           </a>
         ))}
       </div>
