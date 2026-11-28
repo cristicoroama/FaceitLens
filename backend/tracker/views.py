@@ -111,6 +111,11 @@ def player_summary(request, nickname):
         return _internal_error(exc)
 
     _record_bans(data)
+    from . import pros
+    pro = pros.lookup(data.get("player_id"), data.get("nickname"))
+    if pro:
+        data = dict(data)
+        data["pro"] = pro
 
     # Optional map filter recomputes the recent averages from match items.
     map_filter = request.GET.get("map")

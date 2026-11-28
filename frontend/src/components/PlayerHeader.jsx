@@ -6,6 +6,7 @@ import { SteamIcon, FaceitIcon, TwitchIcon } from "./BrandIcons.jsx";
 import { DATE_LOCALE, DEFAULT_LOCALE, makeT } from "../i18n.js";
 import { useEffect, useState } from "react";
 import { API_BASE } from "../api.js";
+import { teamLogo } from "../team-logos.js";
 
 /* FACEIT's Challenger badge goes to the top 1,000 of a region's level-10
    pool. It's positional, not an ELO band, so it's derived from the ranking
@@ -253,6 +254,21 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
             <NicknameMenu history={player.nickname_history} t={t} lang={lang} />
           </div>
           <div className="ph-meta">
+            {player.pro && (
+              <a
+                className="ph-pro"
+                href={player.pro.liquipedia || undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t("ph.proTitle")}
+              >
+                <b>PRO</b>
+                {player.pro.team && teamLogo({ name: player.pro.team }) && (
+                  <img src={teamLogo({ name: player.pro.team })} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                )}
+                <span>{player.pro.team || player.pro.name}</span>
+              </a>
+            )}
             {/* Region rank.
 
                 Europe gets the EU flag; every other region gets no mark at

@@ -21,6 +21,7 @@ import ProfileSidebar from "./components/ProfileSidebar.jsx";
 import ProfileTabs from "./components/ProfileTabs.jsx";
 import SearchInput from "./components/SearchInput.jsx";
 import { PlayerChip, PopularPlayers, useMiniPlayers } from "./components/HomePlayers.jsx";
+import DiscordToast from "./components/DiscordToast.jsx";
 import MiniHeader from "./components/MiniHeader.jsx";
 import ToolAbout from "./components/ToolAbout.jsx";
 import AccountMenu from "./components/AccountMenu.jsx";
@@ -1115,20 +1116,6 @@ export default function App({ lang = DEFAULT_LOCALE }) {
 
               <PopularPlayers lang={lang} onPick={go} label={t("home.popular")} />
 
-              <a
-                className="home-promo sh-home-promo"
-                href={localePath(lang, "/discordbot")}
-                onClick={(e) => { if (isPlainClick(e)) { e.preventDefault(); pickNav("discordbot"); } }}
-              >
-                <span className="home-promo-ic" aria-hidden="true"><DiscordIcon size={22} /></span>
-                <span className="home-promo-txt">
-                  <span className="home-promo-tag">{t("home.new")}</span>
-                  <b>{t("home.discordTitle")}</b>
-                  <span>{t("home.discordDesc")}</span>
-                </span>
-                <span className="home-promo-go">{t("home.discordGo")}</span>
-              </a>
-
               <AdBanner />
 
               <h2 className="home-section-label">{t("home.features")}</h2>
@@ -1468,6 +1455,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
       </div>
 
       <SocialDock />
+      <DiscordToast lang={lang} onOpen={() => pickNav("discordbot")} hidden={mode === "discordbot" || changelog.unread > 0} />
       {paletteLoaded && (
         <Suspense fallback={null}>
           <CommandPalette

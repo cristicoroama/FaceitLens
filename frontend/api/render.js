@@ -196,7 +196,10 @@ export default async function handler(req, res) {
   ].filter(Boolean).join(", ");
 
   const template = PLAYER_META[lang] || PLAYER_META[DEFAULT_LOCALE];
-  const [bareTitle, description] = template(name, stats);
+  const pro = player?.pro;
+  const proBits = pro ? [pro.name && pro.name.toLowerCase() !== name.toLowerCase() ? pro.name : null, pro.team].filter(Boolean) : [];
+  const metaName = proBits.length ? `${name} (${proBits.join(" · ")})` : name;
+  const [bareTitle, description] = template(metaName, stats);
   const title = `${bareTitle} | Faceit-Lens`;
 
   let image = `${SITE_URL}/og.png`;

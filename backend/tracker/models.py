@@ -1056,3 +1056,20 @@ class PlayerViewDay(models.Model):
 
     def __str__(self):
         return f"{self.day} {self.nickname}: {self.views}"
+
+
+class ProPlayer(models.Model):
+    name = models.CharField(max_length=100)
+    faceit_nickname = models.CharField(max_length=100, db_index=True)
+    faceit_player_id = models.CharField(max_length=64, blank=True, db_index=True)
+    team = models.CharField(max_length=100, blank=True)
+    liquipedia = models.CharField(max_length=200, blank=True)
+    active = models.BooleanField(default=True)
+    locked = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["team", "name"]
+
+    def __str__(self):
+        return f"{self.name} ({self.team or 'no team'})"

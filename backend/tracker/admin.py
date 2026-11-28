@@ -540,3 +540,32 @@ class PlayerViewAdmin(admin.ModelAdmin):
     list_display = ("nickname", "views", "updated_at")
     search_fields = ("nickname", "player_id")
     ordering = ("-views",)
+
+
+from .models import ProPlayer  # noqa: E402
+
+
+@admin.register(ProPlayer)
+class ProPlayerAdmin(admin.ModelAdmin):
+    list_display = ("name", "faceit_nickname", "team", "active", "locked", "updated_at")
+    list_editable = ("team", "active", "locked")
+    list_filter = ("active", "locked", "team")
+    search_fields = ("name", "faceit_nickname", "team")
+    actions = ["sync_liquipedia"]
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        from . import pros
+        pros.refresh()
+
+    def delete_model(self, request, obj):
+        super().delete_model(request, obj)
+        from . import pros
+        pros.refresh()
+
+    @admin.action(description="Sync all pro teams from Liquipedia (runs in background, ~1-2 min)")
+    def sync_liquipedia(self, request, queryset):
+        import threading
+        from . import pros
+        threading.Thread(target=pros.sync, daemon=True).start()
+        self.message_user(request, "Sync started. Refresh this page in a minute or two.")
