@@ -3,7 +3,7 @@ import { Icon } from "../icons.jsx";
 import DiscordRoles from "./DiscordRoles.jsx";
 import DeleteAccount from "./DeleteAccount.jsx";
 import ProfileHeroCard from "./ProfileHeroCard.jsx";
-import SettingsMenu from "./SettingsMenu.jsx";
+import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
 import { FaceitIcon } from "./BrandIcons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 import "../styles/account.css";
@@ -296,8 +296,9 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
         avatar={shownAvatar}
         onCopy={copyLink}
         href={`/u/${profile?.handle || handle}`}
+        busy={avatarBusy}
+        onPickAvatar={() => fileRef.current?.click()}
       />
-      <SettingsMenu publicHref={`/u/${profile?.handle || handle}`} />
     </aside>
     <form className="ps-wrap" onSubmit={save}>
       <div className="panel ps-card ps-sec" id="ps-sec-profile">
@@ -454,7 +455,10 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
               Connect Steam or sign in with FACEIT to prove which FACEIT account is yours.
             </p>
             <div className="ps-btn-row">
-              <a className="btn primary" href={STEAM_LOGIN_URL}>Connect Steam</a>
+              <a className="tb-btn steam-login" href={STEAM_LOGIN_URL}>
+                <SteamLoaderIcon size={20} />
+                <span>Connect Steam</span>
+              </a>
               {faceitEnabled && (
                 <a className="btn faceit-login" href={FACEIT_LOGIN_URL}>
                   <FaceitIcon size={15} />

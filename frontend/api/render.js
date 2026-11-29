@@ -203,7 +203,7 @@ export default async function handler(req, res) {
   const [bareTitle, description] = template(metaName, stats);
   const title = `${bareTitle} | Faceit-Lens`;
 
-  let image = `${SITE_URL}/og.png`;
+  let image = `${SITE_URL}/og.png?v=2`;
   let imageWidth = 1200;
   let imageHeight = 630;
   let twitterCard = "summary_large_image";

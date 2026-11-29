@@ -190,25 +190,41 @@ MIT License, Copyright (c) nazar-gavrylyk (Nazar)
   transform: scale(0.99);
 }
 
-.smenu .smenu-list:not(:last-child) .smenu-el:hover svg {
+.smenu .smenu-list:not(.smenu-accent) .smenu-el:hover svg {
   stroke: var(--on-accent);
 }
 
-.smenu .smenu-list:not(:last-child) .smenu-delete:hover svg {
+.smenu .smenu-list:not(.smenu-accent) .smenu-delete:hover svg {
   stroke: #fff;
 }
 
-.smenu .smenu-list:last-child svg {
+.smenu .smenu-accent svg {
   stroke: var(--accent);
 }
 
-.smenu .smenu-list:last-child .smenu-el {
+.smenu .smenu-accent .smenu-el {
   color: var(--accent);
 }
 
-.smenu .smenu-list:last-child .smenu-el:hover {
+.smenu .smenu-accent .smenu-el:hover {
   background-color: rgba(var(--accent-rgb), 0.16);
 }
+
+.smenu .smenu-brand svg { stroke: none; fill: currentColor; width: 17px; height: 17px; }
+.smenu .smenu-list .smenu-el.smenu-brand:hover svg { stroke: none; }
+.smenu a.smenu-el { text-decoration: none; }
+.smenu .smenu-check { margin-left: auto; font-weight: 800; }
+
+.acc-pop.smenu {
+  width: 240px;
+  min-width: 0;
+  padding: 15px 0;
+  gap: 10px;
+  border-radius: 10px;
+  background-color: var(--bg-elev);
+  background-image: linear-gradient(139deg, var(--bg-elev) 0%, var(--bg-elev) 0%, color-mix(in srgb, var(--bg-elev) 86%, var(--accent)) 100%);
+}
+.acc-pop.smenu .acc-pop-head { padding: 0 17px 2px; border-bottom: 0; margin-bottom: 0; }
 
 /*
 From Uiverse.io by alexruix - https://uiverse.io/alexruix/slippery-snail-18
@@ -418,3 +434,18 @@ MIT License, Copyright (c) namecho (Diff)
 .ps-vis-row b { display: block; font-size: var(--fs-md); color: var(--text); margin-bottom: 2px; }
 .ps-vis-row .ps-hint { margin-top: 0; }
 .ps-sec { scroll-margin-top: 90px; }
+
+.phc-card button.phc-avatar { border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.phc-avatar-edit {
+  position: absolute; inset: 7px; border-radius: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: rgba(0, 0, 0, .55); color: #fff; font-size: 12px; font-weight: 700;
+  opacity: 0; transition: opacity .2s ease;
+}
+.phc-avatar:hover .phc-avatar-edit,
+.phc-avatar:focus-visible .phc-avatar-edit,
+.phc-avatar.busy .phc-avatar-edit { opacity: 1; }
+.phc-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.pp-faceit-ico { color: var(--faceit); background: linear-gradient(135deg, rgba(255, 85, 0, .18), transparent); border-color: rgba(255, 85, 0, .35); }
+.ps-btn-row .tb-btn.steam-login { height: 40px; padding: 0 16px; gap: 8px; font-weight: 700; text-decoration: none; }
