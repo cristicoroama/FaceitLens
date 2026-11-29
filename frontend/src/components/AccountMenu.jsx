@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
 import { SteamIcon, FaceitIcon } from "./BrandIcons.jsx";
+import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
 import { Icon } from "../icons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 
@@ -39,7 +40,7 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
     return (
       <div className="acc-signin">
         <a className="tb-btn steam-login" href={STEAM_LOGIN_URL} aria-label="Sign in with Steam">
-          <SteamIcon />
+          <SteamLoaderIcon size={20} />
           <span className="steam-login-label">Sign in with Steam</span>
         </a>
         {faceitEnabled && (

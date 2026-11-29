@@ -10,11 +10,11 @@ import { TelegramIcon, GitHubIcon, MailIcon, DiscordIcon } from "./BrandIcons.js
  * fixed dock on a phone would sit on top of the content it should sit beside.
  */
 const LINKS = [
-  { key: "discord", label: "Join our Discord", href: DISCORD_INVITE, icon: <DiscordIcon size={19} /> },
-  { key: "telegram", label: "Telegram", href: TELEGRAM_URL, icon: <TelegramIcon size={19} /> },
-  { key: "github", label: "Source on GitHub", href: GITHUB_REPO, icon: <GitHubIcon size={19} /> },
-  { key: "mail", label: `Email — ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}`, icon: <MailIcon size={19} /> },
-  { key: "coffee", label: "Buy me a coffee", href: COFFEE_URL, icon: <CoffeeIcon size={19} /> },
+  { key: "discord", label: "Join our Discord", href: DISCORD_INVITE, icon: <DiscordIcon size={26} /> },
+  { key: "telegram", label: "Telegram", href: TELEGRAM_URL, icon: <TelegramIcon size={26} /> },
+  { key: "github", label: "Source on GitHub", href: GITHUB_REPO, icon: <GitHubIcon size={26} /> },
+  { key: "mail", label: `Email — ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}`, icon: <MailIcon size={26} /> },
+  { key: "coffee", label: "Buy me a coffee", href: COFFEE_URL, icon: <CoffeeIcon size={26} /> },
 ];
 
 export function CoffeeIcon({ size = 16 }) {
@@ -30,23 +30,35 @@ export function CoffeeIcon({ size = 16 }) {
 
 export default function SocialDock() {
   return (
-    <div className="sdock" aria-label="Contact and community links">
-      {LINKS.map((l) => (
-        <a
-          key={l.key}
-          className={`sdock-btn sdock-${l.key}`}
-          href={l.href}
-          /* mailto: hands off to a mail client, so a new tab would be left
-             behind empty. The other three are real destinations. */
-          {...(l.href.startsWith("mailto:")
-            ? {}
-            : { target: "_blank", rel: "noopener noreferrer" })}
-          title={l.label}
-          aria-label={l.label}
-        >
-          {l.icon}
-        </a>
-      ))}
+    <div className="sdock sdock-v2" aria-label="Contact and community links">
+      {/*
+      From Uiverse.io by Itskrish01 - https://uiverse.io/Itskrish01/modern-mouse-31
+      MIT License, Copyright (c) Itskrish01 (itsKrish01)
+      */}
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <clipPath id="sdSquircleClip" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0.5 C 0,0 0,0 0.5,0 S 1,0 1,0.5 1,1 0.5,1 0,1 0,0.5" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div className="sd2-glass" aria-hidden="true" />
+      <div className="sd2-row">
+        {LINKS.map((l) => (
+          <a
+            key={l.key}
+            className={`sd2-tile sd2-${l.key}`}
+            href={l.href}
+            {...(l.href.startsWith("mailto:")
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
+            title={l.label}
+            aria-label={l.label}
+          >
+            {l.icon}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }

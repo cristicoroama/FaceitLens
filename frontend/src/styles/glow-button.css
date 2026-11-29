@@ -1,0 +1,25 @@
+/*
+From Uiverse.io by themrsami - https://uiverse.io/themrsami/nasty-fly-94
+MIT License, Copyright (c) themrsami (themrsami)
+*/
+.gb-btn {
+  position: relative; flex-shrink: 0; display: inline-flex; align-items: center;
+  margin: 0 6px; padding: 8px 20px;
+  background: #000; color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+  border-radius: 8px; border: 2px solid #a855f7;
+  transition: all .3s;
+  cursor: pointer;
+}
+.gb-btn:hover { border-color: #c084fc; box-shadow: 0 0 20px 10px rgba(168, 85, 247, .6); color: #fff; }
+.gb-btn:active { transform: scale(.95); box-shadow: 0 0 10px 5px rgba(168, 85, 247, .4); }
+.gb-btn:focus-visible { outline: 2px solid #c084fc; outline-offset: 3px; }
+.gb-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.gb-ic { width: 22px; height: 22px; color: #a855f7; transition: color .3s; }
+.gb-btn:hover .gb-ic { color: #fff; }
+.gb-overlay {
+  position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+  background: linear-gradient(to right, rgba(168, 85, 247, .2), rgba(99, 102, 241, .2));
+}
+.gb-btn:hover .gb-overlay { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .gb-btn, .gb-ic, .gb-overlay { transition: none; } }

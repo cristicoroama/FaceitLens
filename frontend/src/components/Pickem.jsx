@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { API_BASE } from "../api.js";
 import { DISCORD_INVITE } from "../links.js";
-import { DiscordIcon, SteamIcon } from "./BrandIcons.jsx";
+import { DiscordIcon } from "./BrandIcons.jsx";
 import { teamLogo } from "../team-logos.js";
 import { Flag } from "./RankIcons.jsx";
 import Stickers from "./Stickers.jsx";
 import { simulate, cleanWinners, fillAll, fillRound, resetFrom } from "../swiss.js";
+import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
 
 async function call(path, body) {
   const r = await fetch(`${API_BASE}${path}`, {
@@ -445,7 +446,7 @@ export default function Pickem() {
         <div className="pk-signin">
           <span>Sign in to save picks and join leagues.</span>
           <a className="tb-btn steam-login pk-steam" href={`${API_BASE}/api/auth/steam/login/`}>
-            <SteamIcon />
+            <SteamLoaderIcon size={20} />
             <span>Sign in with Steam</span>
           </a>
         </div>
