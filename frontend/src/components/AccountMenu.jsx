@@ -18,6 +18,7 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
   const triggerRef = useRef(null);
   const faceitEnabled = useFaceitLogin();
   const [auth, setAuth] = useState({ open: false, mode: "login", reset: null, notice: "" });
+  const [badAvatar, setBadAvatar] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -116,8 +117,8 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
         aria-controls="acc-pop"
         aria-label={`Account menu for ${user.name}`}
       >
-        {user.avatar ? (
-          <img className="acc-avatar" src={user.avatar} alt={user.name} />
+        {user.avatar && badAvatar !== user.avatar ? (
+          <img className="acc-avatar" src={user.avatar} alt="" onError={() => setBadAvatar(user.avatar)} />
         ) : (
           <span className="acc-avatar ph">{(user.name || "?").slice(0, 2).toUpperCase()}</span>
         )}
@@ -130,7 +131,7 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
       {open && (
         <MenuCard className="acc-pop" id="acc-pop" aria-label="Account">
           <div className="acc-pop-head">
-            {user.avatar && <img className="acc-avatar lg" src={user.avatar} alt="" />}
+            {user.avatar && badAvatar !== user.avatar && <img className="acc-avatar lg" src={user.avatar} alt="" onError={() => setBadAvatar(user.avatar)} />}
             <div>
               <div className="acc-pop-name">{user.name}</div>
               <div className="acc-pop-sub">
