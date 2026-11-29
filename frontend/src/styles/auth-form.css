@@ -13,13 +13,14 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background-color: #ffffff;
+  background-color: var(--bg-elev);
+  border: 1px solid var(--border);
   padding: 30px;
   width: 450px;
   max-width: 100%;
   border-radius: 20px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  color: #151717;
+  color: var(--text);
   box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
 }
 
@@ -28,30 +29,31 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 }
 
 .af-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.af-title { font-size: 20px; font-weight: 700; color: #151717; }
+.af-title { font-size: 20px; font-weight: 700; color: var(--text); }
 .af-x {
   width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
-  background: #f2f2f3; color: #151717; font-size: 20px; line-height: 1;
+  background: var(--bg-elev-2); color: var(--text); font-size: 20px; line-height: 1;
 }
-.af-x:hover { background: #e6e6e8; }
+.af-x:hover { background: var(--bg-elev-3); }
 
-.af-info { margin: 0; padding: 10px 12px; border-radius: 10px; background: #eef4ff; color: #1d4ed8; font-size: 14px; line-height: 1.5; }
-.af-error { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff0f0; color: #c62828; font-size: 14px; line-height: 1.5; }
+.af-info { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(var(--accent-rgb), .1); color: var(--accent-soft); font-size: 14px; line-height: 1.5; }
+.af-error { margin: 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--loss) 12%, transparent); color: var(--loss); font-size: 14px; line-height: 1.5; }
 
 .af-flex-column > label {
-  color: #151717;
+  color: var(--text);
   font-weight: 600;
 }
 
 .af-inputForm {
-  border: 1.5px solid #ecedec;
+  border: 1.5px solid var(--border);
+  background: var(--bg-elev-2);
   border-radius: 10px;
   height: 50px;
   display: flex;
   align-items: center;
   padding-left: 10px;
   transition: 0.2s ease-in-out;
-  color: #151717;
+  color: var(--text-dim);
 }
 
 .af-inputForm svg { flex-shrink: 0; fill: currentColor; }
@@ -63,7 +65,7 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
   width: 100%;
   height: 100%;
   background: transparent;
-  color: #151717;
+  color: var(--text);
   font-size: 15px;
 }
 
@@ -72,7 +74,8 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 }
 
 .af-inputForm:focus-within {
-  border: 1.5px solid #2d79f3;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
 }
 
 .af-flex-row {
@@ -87,14 +90,14 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 
 .af-flex-row > div > label {
   font-size: 14px;
-  color: black;
+  color: var(--text);
   font-weight: 400;
 }
 
 .af-span {
   font-size: 14px;
   margin-left: 5px;
-  color: #2d79f3;
+  color: var(--accent);
   font-weight: 500;
   cursor: pointer;
 }
@@ -105,11 +108,11 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 
 .af-button-submit {
   margin: 20px 0 10px 0;
-  background-color: #151717;
+  background-color: var(--accent);
   border: none;
-  color: white;
+  color: var(--on-accent);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
   border-radius: 10px;
   height: 50px;
   width: 100%;
@@ -121,7 +124,7 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 
 .af-p {
   text-align: center;
-  color: black;
+  color: var(--text-dim);
   font-size: 14px;
   margin: 5px 0;
 }
@@ -136,20 +139,22 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
   align-items: center;
   font-weight: 500;
   gap: 10px;
-  border: 1px solid #ededef;
-  background-color: white;
-  color: #151717;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elev-2);
+  color: var(--text);
   text-decoration: none;
   cursor: pointer;
   transition: 0.2s ease-in-out;
 }
 
 .af-btn:hover {
-  border: 1px solid #2d79f3;
-  color: #151717;
+  border: 1px solid var(--accent);
+  color: var(--text);
 }
 
-.af-form :focus-visible { outline: 2px solid #2d79f3; outline-offset: 2px; }
+.af-form :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.af-form input[type="checkbox"] { accent-color: var(--accent); }
+.af-button-submit:hover:not(:disabled) { background-color: var(--accent-soft); }
 
 @media (max-width: 480px) {
   .af-form { padding: 22px; }

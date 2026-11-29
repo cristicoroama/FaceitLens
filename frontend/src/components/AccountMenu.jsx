@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { SteamIcon, FaceitIcon } from "./BrandIcons.jsx";
 import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
 import AuthModal from "./AuthModal.jsx";
+import "../styles/login-button.css";
 import { Icon } from "../icons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 
@@ -56,17 +57,24 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
   if (!user) {
     return (
       <div className="acc-signin">
+        {/*
+        From Uiverse.io by ICX40 - https://uiverse.io/ICX40/weak-turtle-25
+        MIT License, Copyright (c) ICX40 (Eyad Kadry)
+        */}
         <button
           type="button"
-          className="tb-btn acc-email-login"
+          className="lx-btn"
           onClick={() => setAuth({ open: true, mode: "login", reset: null, notice: "" })}
           aria-label="Sign in with email"
           title="Sign in or create an account"
         >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" />
-          </svg>
-          <span className="steam-login-label">Log in</span>
+          <span className="lx-fill" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+          <span className="lx-label" aria-hidden="true">Log in</span>
+          <span className="lx-ghost">Log in</span>
         </button>
         <AuthModal
           open={auth.open}
