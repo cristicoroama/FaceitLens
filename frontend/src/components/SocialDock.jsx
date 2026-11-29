@@ -1,5 +1,5 @@
-import { GITHUB_REPO, TELEGRAM_URL, CONTACT_EMAIL, COFFEE_URL } from "../links.js";
-import { TelegramIcon, GitHubIcon, MailIcon } from "./BrandIcons.jsx";
+import { GITHUB_REPO, TELEGRAM_URL, CONTACT_EMAIL, COFFEE_URL, DISCORD_INVITE } from "../links.js";
+import { TelegramIcon, GitHubIcon, MailIcon, DiscordIcon } from "./BrandIcons.jsx";
 
 /**
  * Floating brand links, pinned bottom-right on every page.
@@ -10,6 +10,7 @@ import { TelegramIcon, GitHubIcon, MailIcon } from "./BrandIcons.jsx";
  * fixed dock on a phone would sit on top of the content it should sit beside.
  */
 const LINKS = [
+  { key: "discord", label: "Join our Discord", href: DISCORD_INVITE, icon: <DiscordIcon size={19} /> },
   { key: "telegram", label: "Telegram", href: TELEGRAM_URL, icon: <TelegramIcon size={19} /> },
   { key: "github", label: "Source on GitHub", href: GITHUB_REPO, icon: <GitHubIcon size={19} /> },
   { key: "mail", label: `Email — ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}`, icon: <MailIcon size={19} /> },
