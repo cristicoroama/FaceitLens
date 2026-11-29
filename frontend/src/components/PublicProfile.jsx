@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import EloProgress from "./EloProgress.jsx";
 import { Icon } from "../icons.jsx";
+import { FaceitIcon } from "./BrandIcons.jsx";
 import { fmtDay } from "../lib/account-api.js";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
@@ -255,7 +256,7 @@ export default function PublicProfile({ handle, onPick, onEdit, currentUser }) {
       ) : (
         <div className="panel">
           <div className="empty-state">
-            <div className="empty-ico">{Icon.link45deg}</div>
+            <div className="empty-ico pp-faceit-ico"><FaceitIcon size={24} /></div>
             <h3>No FACEIT account linked yet</h3>
             {isOwner ? (
               <>

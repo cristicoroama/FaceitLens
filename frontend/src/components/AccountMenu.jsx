@@ -3,8 +3,8 @@ import { useState, useEffect, useRef } from "react";
 import { SteamIcon, FaceitIcon } from "./BrandIcons.jsx";
 import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
 import AuthModal from "./AuthModal.jsx";
+import MenuCard, { MenuItem, MenuList, MenuSep } from "./MenuCard.jsx";
 import "../styles/login-button.css";
-import { Icon } from "../icons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 
 /**
@@ -128,7 +128,7 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
       </button>
 
       {open && (
-        <div className="acc-pop" id="acc-pop" aria-label="Account">
+        <MenuCard className="acc-pop" id="acc-pop" aria-label="Account">
           <div className="acc-pop-head">
             {user.avatar && <img className="acc-avatar lg" src={user.avatar} alt="" />}
             <div>
@@ -138,66 +138,41 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
               </div>
             </div>
           </div>
-
-          {user.profile?.handle && (
-            <button
-              className="theme-opt"
-              onClick={() => { setOpen(false); onMyProfile?.(user.profile.handle); }}
-            >
-              {Icon.personCheck}
-              My profile
-              {user.profile.faceit_verified && <span className="acc-verified" title="FACEIT linked">✓</span>}
-            </button>
-          )}
-          <button className="theme-opt" onClick={() => { setOpen(false); onSettings?.(); }}>
-            {Icon.sliders}
-            Settings
-          </button>
-
-          {/* Your own tracked profile.
-              Signing in needs Steam only, so a player with no FACEIT account
-              had no way to reach their own page from here — the FACEIT entry
-              simply did not render for them. This one adapts: the FACEIT
-              profile when an account is linked, the Steam-first profile
-              otherwise, which is the same page a visitor would land on. */}
+          <MenuSep />
+          <MenuList>
+            {user.profile?.handle && (
+              <MenuItem
+                icon="user"
+                label="My profile"
+                onClick={() => { setOpen(false); onMyProfile?.(user.profile.handle); }}
+                extra={user.profile.faceit_verified ? <span className="smenu-check" title="FACEIT linked">✓</span> : null}
+              />
+            )}
+            <MenuItem icon="settings" label="Settings" onClick={() => { setOpen(false); onSettings?.(); }} />
+          </MenuList>
+          <MenuSep />
+          <MenuList>
+            {faceitEnabled && !user.profile?.faceit_verified && (
+              <MenuItem brand={<FaceitIcon size={14} />} label="Link FACEIT" href={FACEIT_LOGIN_URL} />
+            )}
+            {user.steamid && (
+              <MenuItem brand={<SteamIcon size={14} />} label="Steam profile" href={`https://steamcommunity.com/profiles/${user.steamid}`} external />
+            )}
+            <MenuItem icon="logout" label="Sign out" danger onClick={() => { setOpen(false); onLogout(); }} />
+          </MenuList>
           {(user.profile?.faceit_nickname || user.steamid) && (
-            <button
-              className="theme-opt"
-              onClick={() => { setOpen(false); onMyGameProfile?.(); }}
-            >
-              {user.profile?.faceit_nickname
-                ? <FaceitIcon size={14} />
-                : <SteamIcon size={14} />}
-              {user.profile?.faceit_nickname ? "My FACEIT stats →" : "My CS2 profile →"}
-            </button>
+            <>
+              <MenuSep />
+              <MenuList accent>
+                <MenuItem
+                  brand={user.profile?.faceit_nickname ? <FaceitIcon size={14} /> : <SteamIcon size={14} />}
+                  label={user.profile?.faceit_nickname ? "My FACEIT stats" : "My CS2 profile"}
+                  onClick={() => { setOpen(false); onMyGameProfile?.(); }}
+                />
+              </MenuList>
+            </>
           )}
-
-          {faceitEnabled && !user.profile?.faceit_verified && (
-            <a className="theme-opt" href={FACEIT_LOGIN_URL}>
-              <FaceitIcon size={14} />
-              Link FACEIT account
-            </a>
-          )}
-
-          {user.steamid && (
-            <a
-              className="theme-opt"
-              href={`https://steamcommunity.com/profiles/${user.steamid}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <SteamIcon size={14} />
-              Steam profile →
-            </a>
-          )}
-          <button
-            className="theme-opt acc-logout"
-            onClick={() => { setOpen(false); onLogout(); }}
-          >
-            {Icon.boxArrowUpRight}
-            Sign out
-          </button>
-        </div>
+        </MenuCard>
       )}
     </div>
   );

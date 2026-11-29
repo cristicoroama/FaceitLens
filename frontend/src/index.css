@@ -4976,7 +4976,7 @@ img.mr-crest { object-fit: cover; background: var(--bg-elev-3); }
 .ps-actions { display: flex; justify-content: flex-end; padding-bottom: 20px; }
 
 /* --- Public profile ------------------------------------------------------- */
-.pp-wrap { max-width: 860px; }
+.pp-wrap { max-width: 860px; margin-left: auto; margin-right: auto; }
 .pp-hero { position: relative; overflow: hidden; padding: 26px; }
 .pp-hero-glow {
   position: absolute; top: -140px; right: -80px; width: 340px; height: 340px;

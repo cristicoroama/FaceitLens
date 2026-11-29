@@ -50,7 +50,7 @@ export function buildMetaBlock({
   canonical,
   robots = "index, follow",
   ogType = "website",
-  image = `${SITE_URL}/og.png`,
+  image = `${SITE_URL}/og.png?v=2`,
   imageWidth = 1200,
   imageHeight = 630,
   twitterCard = "summary_large_image",
@@ -224,7 +224,7 @@ export function buildSpaShell(html, { title, description }) {
     `    <meta property="og:title" content="${escapeHtml(title)}" />`,
     `    <meta property="og:description" content="${escapeHtml(description)}" />`,
     `    <meta property="og:type" content="website" />`,
-    `    <meta property="og:image" content="${SITE_URL}/og.png" />`,
+    `    <meta property="og:image" content="${SITE_URL}/og.png?v=2" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    ${END}`,
   ].join("\n");

@@ -64,13 +64,20 @@ function Illustration() {
   );
 }
 
-export default function ProfileHeroCard({ name, handle, avatar, onCopy, href }) {
+export default function ProfileHeroCard({ name, handle, avatar, onCopy, href, busy, onPickAvatar }) {
   return (
     <div className="phc-card">
       <div className="phc-img"><Banner /></div>
-      <div className="phc-avatar">
+      <button type="button" className={`phc-avatar ${busy ? "busy" : ""}`} onClick={onPickAvatar} disabled={busy} aria-label="Change profile picture" title="Change profile picture">
         {avatar ? <img src={avatar} alt="" /> : <Illustration />}
-      </div>
+        <span className="phc-avatar-edit" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+          {busy ? "Uploading…" : "Change"}
+        </span>
+      </button>
       <div className="phc-title">{name}</div>
       <div className="phc-subtitle">@{handle}</div>
       <div className="phc-wrapper">
