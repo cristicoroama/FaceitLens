@@ -31,6 +31,8 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
     const login = params.get("login");
     if (login === "verify_failed") {
       setAuth({ open: true, mode: "login", reset: null, notice: "That confirmation link is invalid or expired. Sign in to get a new one." });
+    } else if (login === "already_verified") {
+      setAuth({ open: true, mode: "login", reset: null, notice: "Your email is already confirmed. Sign in with your password." });
     }
   }, []);
 

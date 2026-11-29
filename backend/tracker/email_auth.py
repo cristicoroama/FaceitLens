@@ -128,10 +128,11 @@ def verify(request):
     identity = EmailIdentity.objects.filter(user_id=data.get("u"), email=data.get("e")).select_related("user").first()
     if not identity:
         return HttpResponseRedirect(target + "/?login=verify_failed")
-    if not identity.verified:
-        identity.verified = True
-        identity.verified_at = timezone.now()
-        identity.save(update_fields=["verified", "verified_at"])
+    if identity.verified:
+        return HttpResponseRedirect(target + "/?login=already_verified")
+    identity.verified = True
+    identity.verified_at = timezone.now()
+    identity.save(update_fields=["verified", "verified_at"])
     dj_login(request, identity.user, backend="django.contrib.auth.backends.ModelBackend")
     return HttpResponseRedirect(target + "/?login=verified")
 
