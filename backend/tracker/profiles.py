@@ -100,6 +100,18 @@ def _handle_available(handle: str, exclude_user_id=None) -> bool:
     return not qs.exists()
 
 
+def name_taken(name: str, exclude_user_id=None) -> bool:
+    name = _clean(name, 40)
+    if not name:
+        return False
+    from django.db.models import Q
+    q = Q(display_name__iexact=name) | Q(handle__iexact=name) | Q(faceit_verified=True, faceit_nickname__iexact=name)
+    qs = UserProfile.objects.filter(q)
+    if exclude_user_id:
+        qs = qs.exclude(user_id=exclude_user_id)
+    return qs.exists()
+
+
 # --------------------------------------------------------------------------
 # My profile
 # --------------------------------------------------------------------------
@@ -131,7 +143,11 @@ def my_profile(request):
                 profile.handle = wanted
 
     if "display_name" in body:
-        profile.display_name = _clean(body.get("display_name"), 40)
+        wanted_name = _clean(body.get("display_name"), 40)
+        if wanted_name.lower() != (profile.display_name or "").lower() and name_taken(wanted_name, exclude_user_id=request.user.id):
+            errors["display_name"] = "That name is already used by another profile."
+        else:
+            profile.display_name = wanted_name
 
     if "bio" in body:
         profile.bio = _clean(body.get("bio"), 200)
