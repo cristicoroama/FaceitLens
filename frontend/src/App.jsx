@@ -416,7 +416,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
     getJson("/api/auth/me/", { credentials: "include", ttl: 0 })
       .then((j) => {
         if (j.authenticated) {
-          setUser(j);
+          setUser(j.avatar && j.avatar.startsWith("/") ? { ...j, avatar: `${API_BASE}${j.avatar}` } : j);
           setFavs(j.favorites || []);
         }
       })
