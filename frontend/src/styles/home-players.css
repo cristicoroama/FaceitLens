@@ -89,3 +89,97 @@ a.ph-pro[href]:hover span { text-decoration: underline; text-underline-offset: 3
   opacity: .7; cursor: help;
 }
 .scard-info:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/*
+From Uiverse.io by Itskrish01 - https://uiverse.io/Itskrish01/wise-wombat-45
+MIT License, Copyright (c) Itskrish01 (itsKrish01)
+*/
+.dtoast.dtoast-card {
+  display: block; padding: 0; background: none; border: 0; box-shadow: none;
+  width: min(360px, calc(100vw - 36px));
+}
+.dc-btn {
+  position: relative; display: block; overflow: hidden; cursor: pointer; text-decoration: none;
+  padding: 16px; border-radius: 16px;
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 2px solid rgba(99, 102, 241, .3);
+  background: linear-gradient(to bottom right, rgba(49, 46, 129, .4), rgba(0, 0, 0, .8));
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+  transition: all .5s ease-out;
+}
+.dc-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(129, 140, 248, .6);
+  box-shadow: 0 25px 50px -12px rgba(99, 102, 241, .3);
+}
+.dc-btn:active { transform: scale(.95); }
+.dc-btn:focus-visible { outline: 2px solid #818cf8; outline-offset: 3px; }
+.dc-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(129, 140, 248, .3), transparent);
+  transform: translateX(-100%); transition: transform 1s ease-out;
+}
+.dc-btn:hover .dc-shine { transform: translateX(100%); }
+.dc-glow {
+  position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+  background: linear-gradient(to right, rgba(99, 102, 241, .1), rgba(129, 140, 248, .2), rgba(99, 102, 241, .1));
+  opacity: 0; transition: opacity .5s;
+}
+.dc-btn:hover .dc-glow { opacity: 1; }
+.dc-row { position: relative; z-index: 10; display: flex; align-items: center; gap: 16px; }
+.dc-ic {
+  display: grid; place-items: center; padding: 12px; border-radius: 8px; flex-shrink: 0;
+  background: linear-gradient(to bottom right, rgba(99, 102, 241, .3), rgba(79, 70, 229, .1));
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  transition: all .3s;
+}
+.dc-btn:hover .dc-ic { background: linear-gradient(to bottom right, rgba(129, 140, 248, .4), rgba(99, 102, 241, .2)); }
+.dc-ic svg {
+  width: 28px; height: 28px; fill: currentColor; color: #818cf8;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .04)) drop-shadow(0 4px 3px rgba(0, 0, 0, .1));
+  transition: all .3s;
+}
+.dc-btn:hover .dc-ic svg { color: #a5b4fc; transform: scale(1.1); }
+.dc-text { flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; }
+.dc-title {
+  color: #818cf8; font-weight: 700; font-size: 18px; line-height: 1.5;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .05)); transition: color .3s;
+}
+.dc-btn:hover .dc-title { color: #a5b4fc; }
+.dc-sub { color: rgba(165, 180, 252, .6); font-size: 14px; line-height: 1.4; transition: color .3s; }
+.dc-btn:hover .dc-sub { color: rgba(199, 210, 254, .8); }
+.dc-arrow { opacity: .4; transition: all .3s; flex-shrink: 0; }
+.dc-arrow svg { width: 20px; height: 20px; color: #818cf8; display: block; }
+.dc-btn:hover .dc-arrow { opacity: 1; transform: translateX(4px); }
+.dc-x { position: absolute; top: -10px; right: -10px; z-index: 11; background: var(--bg-elev-2); border: 1px solid var(--border); }
+@media (prefers-reduced-motion: reduce) {
+  .dc-btn, .dc-shine, .dc-glow, .dc-ic, .dc-arrow { transition: none; }
+}
+
+/*
+From Uiverse.io by Itskrish01 - https://uiverse.io/Itskrish01/modern-mouse-31
+MIT License, Copyright (c) Itskrish01 (itsKrish01)
+*/
+.sdock.sdock-v2 { gap: 0; }
+.sd2-glass {
+  position: absolute; inset: 0; border-radius: 16px;
+  background: rgba(0, 0, 0, .2); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+}
+.sd2-row { position: relative; display: flex; align-items: flex-end; gap: 8px; padding: 8px; }
+.sd2-tile {
+  width: 52px; height: 52px; border-radius: 12px; clip-path: url(#sdSquircleClip);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+  transition: all .3s ease-out; text-decoration: none;
+}
+.sd2-tile:hover { transform: translateY(-8px) scale(1.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25); }
+.sd2-tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sd2-tile svg { width: 28px; height: 28px; display: block; }
+.sd2-discord { background: linear-gradient(to bottom right, #4f46e5, #3730a3); border: 1px solid rgba(99, 102, 241, .5); }
+.sd2-telegram { background: linear-gradient(to bottom right, #0ea5e9, #0369a1); border: 1px solid rgba(14, 165, 233, .5); }
+.sd2-github { background: linear-gradient(to bottom right, #374151, #111827); border: 1px solid rgba(75, 85, 99, .5); }
+.sd2-mail { background: linear-gradient(to bottom right, #dc2626, #991b1b); border: 1px solid rgba(239, 68, 68, .5); }
+.sd2-coffee { background: linear-gradient(to bottom right, #eab308, #a16207); border: 1px solid rgba(234, 179, 8, .5); color: #1c1400; }
+@media (prefers-reduced-motion: reduce) { .sd2-tile { transition: none; } .sd2-tile:hover { transform: none; } }

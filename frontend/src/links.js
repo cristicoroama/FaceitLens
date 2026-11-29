@@ -22,3 +22,5 @@ export const TELEGRAM_URL = "https://t.me/cristicor1";
 
 // Was inline in App.jsx only; the floating dock links to it too now.
 export const COFFEE_URL = "https://buymeacoffee.com/lordukiki";
+
+export const CLASH_LINK = "https://trk.clash.gg/click?o=2&a=1217&c=200&link_id=165";

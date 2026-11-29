@@ -1,0 +1,56 @@
+/*
+From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/great-seahorse-44
+MIT License, Copyright (c) satyamchaudharydev (satyam)
+*/
+.cb-btn {
+  width: fit-content;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin: 0 6px;
+  padding: 0.8em 1.1em;
+  gap: 0.4rem;
+  border: none;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 30px;
+  cursor: pointer;
+  text-shadow: 2px 2px 3px rgb(136 0 136 / 50%);
+  background: linear-gradient(
+      15deg,
+      #880088,
+      #aa2068,
+      #cc3f47,
+      #de6f3d,
+      #f09f33,
+      #de6f3d,
+      #cc3f47,
+      #aa2068,
+      #880088
+    )
+    no-repeat;
+  background-size: 300%;
+  background-position: left center;
+  transition: background 0.3s ease;
+  color: #fff;
+}
+
+.cb-btn:hover {
+  background-size: 320%;
+  background-position: right center;
+  color: #fff;
+}
+
+.cb-btn:hover svg { fill: #fff; }
+
+.cb-btn:focus-visible { outline: 2px solid #f09f33; outline-offset: 3px; }
+
+.cb-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #f09f33;
+  transition: 0.3s ease;
+}

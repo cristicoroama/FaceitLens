@@ -35,7 +35,8 @@ import MiniHeader from "./components/MiniHeader.jsx";
 import ToolAbout from "./components/ToolAbout.jsx";
 import AccountMenu from "./components/AccountMenu.jsx";
 import NotificationBell from "./components/NotificationBell.jsx";
-import { AdBanner, AdInline } from "./components/AdSlot.jsx";
+import { AdBanner } from "./components/AdSlot.jsx";
+import { ClashBanner } from "./components/ClashAd.jsx";
 import WhatsNew, { useChangelog, WhatsNewPopup } from "./components/WhatsNew.jsx";
 import TopNav from "./components/TopNav.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
@@ -1415,7 +1416,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
                 )}
               </div>
 
-              <AdInline />
+              <ClashBanner />
 
               <div className="prof-layout">
                 <ProfileSidebar

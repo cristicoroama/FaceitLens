@@ -2,6 +2,7 @@ import { useState } from "react";
 import Activity from "./Activity.jsx";
 import BanStatus from "./BanStatus.jsx";
 import { FaceitLevel } from "./RankIcons.jsx";
+import { ClashRect } from "./ClashAd.jsx";
 import { DEFAULT_LOCALE, makeT } from "../i18n.js";
 
 function MateAvatar({ src, nick }) {
@@ -123,6 +124,7 @@ export default function ProfileSidebar({ player, onPick, onTab, gameView = "cs2"
       <Card title={t("psb.security")} more={gameView !== "csgo" ? seeAll("bans", t("psb.security")) : null}>
         <BanStatus bans={player.bans} steam={player.steam} compact />
       </Card>
+      <ClashRect />
     </aside>
   );
 }

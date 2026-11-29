@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
+import { CLASH_LINK } from "../links.js";
+import CasesButton from "./CasesButton.jsx";
 
 import { Icon } from "../icons.jsx";
 import { ALL_LOCALES, DEFAULT_LOCALE, LOCALE_NAMES, localePath, makeT } from "../i18n.js";
@@ -246,6 +248,8 @@ export default function TopNav({
         </nav>
 
         {search ? <div className="tn-search">{search}</div> : <div className="tn-search sh-search-empty" />}
+
+        <CasesButton href={CLASH_LINK} title="Free cases on clash.gg · Sponsored">Free cases</CasesButton>
 
         <ThemeToggle />
 
