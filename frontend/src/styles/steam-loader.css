@@ -38,3 +38,9 @@ MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem)
 @media (prefers-reduced-motion: reduce) {
   .sl-loader path.sl-fill, .sl-loader .sl-dash path { animation: none; }
 }
+
+.steam-login .sl-loader path.sl-base { fill: #e8f4ff; }
+.steam-login .sl-loader .sl-dash path { stroke-width: 4px; }
+.steam-login .sl-loader .sl-dash path.sl-big { stroke-width: 6px; filter: drop-shadow(0 0 3px #2AF); }
+.steam-login .sl-loader .sl-dash path.sl-aaa { stroke-width: 4px; }
+.steam-login .sl-loader path.sl-fill { fill: #2AF8; }

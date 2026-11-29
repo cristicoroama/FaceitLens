@@ -1472,7 +1472,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
       </div>
 
       <SocialDock />
-      <DiscordToast lang={lang} onOpen={() => pickNav("discordbot")} hidden={mode === "discordbot" || changelog.unread > 0} />
+      <DiscordToast lang={lang} onOpen={() => pickNav("discordbot")} hidden={mode === "discordbot"} />
       {paletteLoaded && (
         <Suspense fallback={null}>
           <CommandPalette

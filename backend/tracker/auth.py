@@ -308,7 +308,14 @@ def steam_return(request):
     steamid = m.group(1)
     persona, avatar = _steam_summary(steamid)
 
-    user, _created = User.objects.get_or_create(username=f"steam:{steamid}")
+    existing = SteamProfile.objects.filter(steamid=steamid).select_related("user").first()
+    current = request.user if request.user.is_authenticated else None
+    if current and not existing and not hasattr(current, "steam_profile"):
+        user = current
+    elif existing:
+        user = existing.user
+    else:
+        user, _created = User.objects.get_or_create(username=f"steam:{steamid}")
 
     # Auto-promote configured owner SteamID(s) to Django admin. Set
     # ADMIN_STEAM_IDS="7656...,7656..." on the backend. This means you get the

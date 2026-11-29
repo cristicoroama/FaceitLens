@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 
 import { SteamIcon, FaceitIcon } from "./BrandIcons.jsx";
 import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
+import AuthModal from "./AuthModal.jsx";
 import { Icon } from "../icons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 
@@ -15,6 +16,22 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
   const ref = useRef(null);
   const triggerRef = useRef(null);
   const faceitEnabled = useFaceitLogin();
+  const [auth, setAuth] = useState({ open: false, mode: "login", reset: null, notice: "" });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const uid = params.get("reset_uid");
+    const token = params.get("reset_token");
+    if (uid && token) {
+      window.history.replaceState(null, "", window.location.pathname);
+      setAuth({ open: true, mode: "reset", reset: { uid, token }, notice: "" });
+      return;
+    }
+    const login = params.get("login");
+    if (login === "verify_failed") {
+      setAuth({ open: true, mode: "login", reset: null, notice: "That confirmation link is invalid or expired. Sign in to get a new one." });
+    }
+  }, []);
 
   useEffect(() => {
     function onDoc(e) {
@@ -39,6 +56,25 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
   if (!user) {
     return (
       <div className="acc-signin">
+        <button
+          type="button"
+          className="tb-btn acc-email-login"
+          onClick={() => setAuth({ open: true, mode: "login", reset: null, notice: "" })}
+          aria-label="Sign in with email"
+          title="Sign in or create an account"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+          <span className="steam-login-label">Log in</span>
+        </button>
+        <AuthModal
+          open={auth.open}
+          initialMode={auth.mode}
+          reset={auth.reset}
+          notice={auth.notice}
+          onClose={() => setAuth((a) => ({ ...a, open: false }))}
+        />
         <a className="tb-btn steam-login" href={STEAM_LOGIN_URL} aria-label="Sign in with Steam">
           <SteamLoaderIcon size={20} />
           <span className="steam-login-label">Sign in with Steam</span>

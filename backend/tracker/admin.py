@@ -569,3 +569,14 @@ class ProPlayerAdmin(admin.ModelAdmin):
         from . import pros
         threading.Thread(target=pros.sync, daemon=True).start()
         self.message_user(request, "Sync started. Refresh this page in a minute or two.")
+
+
+
+from .models import EmailIdentity  # noqa: E402
+
+
+@admin.register(EmailIdentity)
+class EmailIdentityAdmin(admin.ModelAdmin):
+    list_display = ("email", "verified", "created_at", "verified_at")
+    list_filter = ("verified",)
+    search_fields = ("email",)

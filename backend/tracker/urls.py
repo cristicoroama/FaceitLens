@@ -1,6 +1,6 @@
 from django.urls import path
 from . import discord_link, lobby, og, pickem, webhooks
-from . import auth, faceit_oauth, feedback, overlay, profiles, support, views
+from . import auth, email_auth, faceit_oauth, feedback, overlay, profiles, support, views
 from .apikeys import require_api_key
 from . import demo_views
 from . import community
@@ -14,6 +14,12 @@ urlpatterns = [
     path("auth/steam/login/", auth.steam_login, name="auth-steam-login"),
     path("auth/steam/return/", auth.steam_return, name="auth-steam-return"),
     path("auth/me/", auth.me, name="auth-me"),
+    path("auth/email/register/", email_auth.register, name="auth-email-register"),
+    path("auth/email/verify/", email_auth.verify, name="auth-email-verify"),
+    path("auth/email/login/", email_auth.login_view, name="auth-email-login"),
+    path("auth/email/resend/", email_auth.resend, name="auth-email-resend"),
+    path("auth/email/forgot/", email_auth.forgot, name="auth-email-forgot"),
+    path("auth/email/reset/", email_auth.reset, name="auth-email-reset"),
     path("auth/logout/", auth.logout_view, name="auth-logout"),
     path("auth/favorites/", auth.favorites, name="auth-favorites"),
     path("notifications/", views.notifications_view, name="notifications"),
