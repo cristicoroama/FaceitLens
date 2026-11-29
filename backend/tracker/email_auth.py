@@ -19,7 +19,7 @@ from . import mailer
 from .apikeys import SITE_ORIGINS, _is_preview
 from .auth import _frontend, ensure_profile
 from .models import EmailIdentity
-from .profiles import _client_ip
+from .profiles import _client_ip, name_taken
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,255}\.[A-Za-z]{2,}$")
 VERIFY_SALT = "fl-email-verify"
@@ -96,6 +96,8 @@ def register(request):
         return _fail("Enter a valid email address.")
     if EmailIdentity.objects.filter(email=email).exists():
         return _fail("An account with this email already exists. Sign in or reset your password.", 409)
+    if name and name_taken(name):
+        return _fail("That display name is already taken. Pick another one.", 409)
     user = User(username=f"email:{email}"[:150], email=email)
     try:
         validate_password(password, user=user)

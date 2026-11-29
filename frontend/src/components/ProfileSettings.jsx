@@ -365,7 +365,9 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
               maxLength={40}
               placeholder={profile?.faceit_nickname || "Your name"}
               onChange={(e) => setDisplayName(e.target.value)}
+              aria-invalid={!!errors.display_name}
             />
+            {errors.display_name && <p className="ps-err" role="alert">{errors.display_name}</p>}
           </div>
           <div className="ps-field">
             <label className="ps-label" htmlFor="ps-bio">Bio</label>
