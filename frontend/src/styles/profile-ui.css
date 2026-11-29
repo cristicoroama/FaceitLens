@@ -1,0 +1,420 @@
+.ps-layout { display: grid; grid-template-columns: 300px minmax(0, 720px); gap: 24px; align-items: start; justify-content: center; }
+.ps-side { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.ps-layout .ps-wrap { max-width: none; }
+@media (max-width: 1080px) {
+  .ps-layout { grid-template-columns: minmax(0, 720px); }
+  .ps-side { position: static; }
+  .smenu { display: none; }
+}
+
+/*
+From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/chatty-hound-50
+MIT License, Copyright (c) Frank Esteban, andrew-demchenk0 (A)
+*/
+.phc-card {
+  --main-color: var(--text);
+  --submain-color: var(--text-dim);
+  --bg-color: var(--bg-elev);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  height: 384px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.phc-img {
+  height: 192px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.phc-img svg {
+  height: 100%;
+  border-radius: 20px 20px 0 0;
+}
+
+.phc-avatar {
+  position: absolute;
+  width: 114px;
+  height: 114px;
+  background: var(--bg-color);
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: calc(50% - 57px);
+}
+
+.phc-avatar svg,
+.phc-avatar img {
+  width: 100px;
+  height: 100px;
+  border-radius: 100%;
+  object-fit: cover;
+}
+
+.phc-title {
+  margin-top: 60px;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--main-color);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phc-subtitle {
+  margin-top: 10px;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--submain-color);
+}
+
+.phc-wrapper { display: flex; gap: 6px; }
+
+.phc-btn {
+  margin-top: 15px;
+  min-width: 76px;
+  height: 31px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--bg-color);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.phc-btn-solid {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.phc-btn:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.phc-btn-solid:hover {
+  background: var(--bg-color);
+  color: var(--accent);
+}
+
+/*
+From Uiverse.io by nazar-gavrylyk - https://uiverse.io/nazar-gavrylyk/terrible-gecko-91
+MIT License, Copyright (c) nazar-gavrylyk (Nazar)
+*/
+.smenu {
+  width: 200px;
+  background-color: var(--bg-elev);
+  background-image: linear-gradient(139deg, var(--bg-elev) 0%, var(--bg-elev) 0%, color-mix(in srgb, var(--bg-elev) 86%, var(--accent)) 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: center;
+}
+
+.smenu .smenu-sep {
+  border-top: 1.5px solid var(--border);
+}
+
+.smenu .smenu-list {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0px 10px;
+  margin: 0;
+}
+
+.smenu .smenu-el {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  color: var(--text-dim);
+  gap: 10px;
+  transition: all 0.3s ease-out;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.smenu .smenu-el svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  stroke: var(--text-dim);
+  transition: all 0.3s ease-out;
+}
+
+.smenu .smenu-el .smenu-label {
+  font-weight: 600;
+}
+
+.smenu .smenu-el:hover {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  transform: translate(1px, -1px);
+}
+
+.smenu .smenu-list .smenu-delete:hover {
+  background-color: color-mix(in srgb, var(--loss) 70%, #000);
+  color: #fff;
+}
+
+.smenu .smenu-el:active {
+  transform: scale(0.99);
+}
+
+.smenu .smenu-list:not(:last-child) .smenu-el:hover svg {
+  stroke: var(--on-accent);
+}
+
+.smenu .smenu-list:not(:last-child) .smenu-delete:hover svg {
+  stroke: #fff;
+}
+
+.smenu .smenu-list:last-child svg {
+  stroke: var(--accent);
+}
+
+.smenu .smenu-list:last-child .smenu-el {
+  color: var(--accent);
+}
+
+.smenu .smenu-list:last-child .smenu-el:hover {
+  background-color: rgba(var(--accent-rgb), 0.16);
+}
+
+/*
+From Uiverse.io by alexruix - https://uiverse.io/alexruix/slippery-snail-18
+MIT License, Copyright (c) alexruix (Alex Ruiz)
+*/
+.fl-input-group {
+  position: relative;
+}
+
+.fl-input {
+  width: 100%;
+  border: solid 1.5px var(--text-dim);
+  border-radius: 1rem;
+  background: none;
+  padding: 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fl-label {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  color: var(--text);
+  pointer-events: none;
+  transform: translateY(1rem);
+  transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fl-input:focus,
+.fl-input:not(:placeholder-shown) {
+  outline: none;
+  border: 1.5px solid var(--accent);
+}
+
+.fl-input:focus ~ .fl-label,
+.fl-input:not(:placeholder-shown) ~ .fl-label {
+  transform: translateY(-50%) scale(0.8);
+  background-color: var(--bg-elev);
+  padding: 0 .2em;
+  color: var(--accent);
+}
+
+.fl-input[aria-invalid="true"] { border-color: var(--loss); }
+.fl-input[aria-invalid="true"] ~ .fl-label { color: var(--loss); }
+
+/*
+From Uiverse.io by AkashKobal - https://uiverse.io/AkashKobal/blue-octopus-30
+MIT License, Copyright (c) AkashKobal (AKASH KOBAL)
+*/
+.up-btn {
+  display: inline-block;
+  position: relative;
+  padding: 10px 25px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-family: sans-serif;
+  text-decoration: none;
+  font-size: 0.9em;
+  text-align: center;
+  text-indent: 15px;
+  border: none;
+  border-radius: 2em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.up-btn:hover {
+  background-color: var(--accent-soft);
+  color: var(--on-accent);
+}
+
+.up-btn:disabled { opacity: .6; cursor: default; }
+
+.up-btn:before, .up-btn:after {
+  content: ' ';
+  display: block;
+  position: absolute;
+  left: 15px;
+  top: 52%;
+}
+
+.up-btn:before {
+  width: 10px;
+  height: 2px;
+  border-style: solid;
+  border-width: 0 2px 2px;
+}
+
+.up-btn:after {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  margin-top: -7px;
+  border-style: solid;
+  border-width: 4px 4px 0 4px;
+  border-color: transparent;
+  border-top-color: inherit;
+  animation: upBtnArrow 1s linear infinite;
+  animation-play-state: paused;
+}
+
+.up-btn:hover:before {
+  border-color: var(--on-accent);
+}
+
+.up-btn:hover:after {
+  border-top-color: var(--on-accent);
+  animation-play-state: running;
+}
+
+@keyframes upBtnArrow {
+  0% {
+    margin-top: -7px;
+    opacity: 1;
+  }
+
+  0.001% {
+    margin-top: -15px;
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    margin-top: 0;
+    opacity: 0.4;
+  }
+}
+
+/*
+From Uiverse.io by namecho - https://uiverse.io/namecho/quiet-panther-93
+MIT License, Copyright (c) namecho (Diff)
+*/
+.qp-switch {
+  --button-width: 3.5em;
+  --button-height: 2em;
+  --toggle-diameter: 1.5em;
+  --button-toggle-offset: calc((var(--button-height) - var(--toggle-diameter)) / 2);
+  --toggle-shadow-offset: 10px;
+  --toggle-wider: 3em;
+  --color-grey: var(--bg-elev-3);
+  --color-green: var(--accent);
+  flex-shrink: 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.qp-slider {
+  display: inline-block;
+  width: var(--button-width);
+  height: var(--button-height);
+  background-color: var(--color-grey);
+  border-radius: calc(var(--button-height) / 2);
+  position: relative;
+  transition: 0.3s all ease-in-out;
+}
+
+.qp-slider::after {
+  content: "";
+  display: inline-block;
+  width: var(--toggle-diameter);
+  height: var(--toggle-diameter);
+  background-color: #fff;
+  border-radius: calc(var(--toggle-diameter) / 2);
+  position: absolute;
+  top: var(--button-toggle-offset);
+  transform: translateX(var(--button-toggle-offset));
+  box-shadow: var(--toggle-shadow-offset) 0 calc(var(--toggle-shadow-offset) * 4) rgba(0, 0, 0, 0.1);
+  transition: 0.3s all ease-in-out;
+}
+
+.qp-switch input[type="checkbox"]:checked + .qp-slider {
+  background-color: var(--color-green);
+}
+
+.qp-switch input[type="checkbox"]:checked + .qp-slider::after {
+  transform: translateX(calc(var(--button-width) - var(--toggle-diameter) - var(--button-toggle-offset)));
+  box-shadow: calc(var(--toggle-shadow-offset) * -1) 0 calc(var(--toggle-shadow-offset) * 4) rgba(0, 0, 0, 0.1);
+}
+
+.qp-switch input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.qp-switch input[type="checkbox"]:focus-visible + .qp-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.qp-switch input[type="checkbox"]:active + .qp-slider::after {
+  width: var(--toggle-wider);
+}
+
+.qp-switch input[type="checkbox"]:checked:active + .qp-slider::after {
+  transform: translateX(calc(var(--button-width) - var(--toggle-wider) - var(--button-toggle-offset)));
+}
+
+.ps-vis-row { display: flex; align-items: flex-start; gap: 12px; }
+.ps-vis-row b { display: block; font-size: var(--fs-md); color: var(--text); margin-bottom: 2px; }
+.ps-vis-row .ps-hint { margin-top: 0; }
+.ps-sec { scroll-margin-top: 90px; }

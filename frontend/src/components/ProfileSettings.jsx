@@ -2,9 +2,12 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Icon } from "../icons.jsx";
 import DiscordRoles from "./DiscordRoles.jsx";
 import DeleteAccount from "./DeleteAccount.jsx";
+import ProfileHeroCard from "./ProfileHeroCard.jsx";
+import SettingsMenu from "./SettingsMenu.jsx";
 import { FaceitIcon } from "./BrandIcons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 import "../styles/account.css";
+import "../styles/profile-ui.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
 
@@ -278,9 +281,26 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
   const steamAvatar = user.steam_avatar || null;
   const shownAvatar = avatarPreview || steamAvatar;
 
+  function copyLink() {
+    navigator.clipboard?.writeText(publicUrl);
+    setStatus("Link copied");
+    setTimeout(() => setStatus(""), 2000);
+  }
+
   return (
+    <div className="ps-layout">
+    <aside className="ps-side">
+      <ProfileHeroCard
+        name={displayName.trim() || profile?.name || handle}
+        handle={profile?.handle || handle}
+        avatar={shownAvatar}
+        onCopy={copyLink}
+        href={`/u/${profile?.handle || handle}`}
+      />
+      <SettingsMenu publicHref={`/u/${profile?.handle || handle}`} />
+    </aside>
     <form className="ps-wrap" onSubmit={save}>
-      <div className="panel ps-card">
+      <div className="panel ps-card ps-sec" id="ps-sec-profile">
         <div className="panel-head">
           <h2 className="panel-title">Your profile</h2>
           <span className="ps-status" role="status" aria-live="polite">{status}</span>
@@ -300,13 +320,17 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
               Square works best. We resize it to 256px, so anything you upload is fine.
             </p>
             <div className="ps-btn-row">
+              {/*
+              From Uiverse.io by AkashKobal - https://uiverse.io/AkashKobal/blue-octopus-30
+              MIT License, Copyright (c) AkashKobal (AKASH KOBAL)
+              */}
               <button
                 type="button"
-                className="btn"
+                className="up-btn"
                 disabled={avatarBusy}
                 onClick={() => fileRef.current?.click()}
               >
-                {avatarPreview ? "Change picture" : "Upload picture"}
+                {avatarPreview ? "Change picture" : "Upload"}
               </button>
               {avatarPreview && (
                 <button type="button" className="btn ghost" disabled={avatarBusy} onClick={removeAvatar}>
@@ -356,36 +380,48 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
 
         {/* --- Name + bio -------------------------------------------------- */}
         <div className="ps-grid">
+          {/*
+          From Uiverse.io by alexruix - https://uiverse.io/alexruix/slippery-snail-18
+          MIT License, Copyright (c) alexruix (Alex Ruiz)
+          */}
           <div className="ps-field">
-            <label className="ps-label" htmlFor="ps-name">Display name</label>
-            <input
-              id="ps-name"
-              className="ps-input"
-              value={displayName}
-              maxLength={40}
-              placeholder={profile?.faceit_nickname || "Your name"}
-              onChange={(e) => setDisplayName(e.target.value)}
-              aria-invalid={!!errors.display_name}
-            />
+            <div className="fl-input-group">
+              <input
+                id="ps-name"
+                className="fl-input"
+                type="text"
+                autoComplete="off"
+                placeholder=" "
+                value={displayName}
+                maxLength={40}
+                onChange={(e) => setDisplayName(e.target.value)}
+                aria-invalid={!!errors.display_name}
+              />
+              <label className="fl-label" htmlFor="ps-name">Display name</label>
+            </div>
             {errors.display_name && <p className="ps-err" role="alert">{errors.display_name}</p>}
           </div>
           <div className="ps-field">
-            <label className="ps-label" htmlFor="ps-bio">Bio</label>
-            <input
-              id="ps-bio"
-              className="ps-input"
-              value={bio}
-              maxLength={200}
-              placeholder="Entry fragger. Hates Mirage."
-              onChange={(e) => setBio(e.target.value)}
-            />
+            <div className="fl-input-group">
+              <input
+                id="ps-bio"
+                className="fl-input"
+                type="text"
+                autoComplete="off"
+                placeholder=" "
+                value={bio}
+                maxLength={200}
+                onChange={(e) => setBio(e.target.value)}
+              />
+              <label className="fl-label" htmlFor="ps-bio">Bio</label>
+            </div>
             <p className="ps-hint">{bio.length}/200</p>
           </div>
         </div>
       </div>
 
       {/* --- FACEIT link -------------------------------------------------- */}
-      <div className="panel ps-card">
+      <div className="panel ps-card ps-sec" id="ps-sec-faceit">
         <div className="panel-head">
           <h2 className="panel-title">FACEIT account</h2>
           {profile?.faceit_verified && <VerifiedBadge />}
@@ -411,6 +447,25 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
                 Unlink
               </button>
             </div>
+          </div>
+        ) : !user.steamid ? (
+          <div className="ps-field">
+            <p className="ps-hint">
+              Connect Steam or sign in with FACEIT to prove which FACEIT account is yours.
+            </p>
+            <div className="ps-btn-row">
+              <a className="btn primary" href={STEAM_LOGIN_URL}>Connect Steam</a>
+              {faceitEnabled && (
+                <a className="btn faceit-login" href={FACEIT_LOGIN_URL}>
+                  <FaceitIcon size={15} />
+                  Link with FACEIT
+                </a>
+              )}
+            </div>
+            <p className="ps-hint dim">
+              We only read your SteamID and FACEIT nickname. We never see your password
+              and we can't act on your behalf.
+            </p>
           </div>
         ) : (
           <div className="ps-field">
@@ -475,22 +530,28 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
       <DiscordRoles />
 
       {/* --- Visibility ---------------------------------------------------- */}
-      <div className="panel ps-card">
+      <div className="panel ps-card ps-sec" id="ps-sec-visibility">
         <div className="panel-head"><h2 className="panel-title">Visibility</h2></div>
 
-        <label className="ps-toggle">
-          <input
-            type="checkbox"
-            aria-label="Public profile"
-            checked={isPublic}
-            onChange={(e) => setIsPublic(e.target.checked)}
-          />
-          <span className="ps-toggle-track"><span className="ps-toggle-thumb" /></span>
+        <div className="ps-vis-row">
+          {/*
+          From Uiverse.io by namecho - https://uiverse.io/namecho/quiet-panther-93
+          MIT License, Copyright (c) namecho (Diff)
+          */}
+          <label className="qp-switch">
+            <input
+              type="checkbox"
+              aria-label="Public profile"
+              checked={isPublic}
+              onChange={(e) => setIsPublic(e.target.checked)}
+            />
+            <span className="qp-slider" />
+          </label>
           <span>
             <b>Public profile</b>
             <span className="ps-hint">Anyone with the link can see your page.</span>
           </span>
-        </label>
+        </div>
 
         {isPublic && profile?.handle && (
           <div className="ps-share">
@@ -498,11 +559,7 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
             <button
               type="button"
               className="btn ghost"
-              onClick={() => {
-                navigator.clipboard?.writeText(publicUrl);
-                setStatus("Link copied");
-                setTimeout(() => setStatus(""), 2000);
-              }}
+              onClick={copyLink}
             >
               Copy
             </button>
@@ -517,7 +574,8 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
         </button>
       </div>
 
-      <DeleteAccount />
+      <div className="ps-sec" id="ps-sec-delete"><DeleteAccount /></div>
     </form>
+    </div>
   );
 }
