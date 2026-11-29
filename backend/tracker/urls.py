@@ -20,6 +20,7 @@ urlpatterns = [
     path("auth/email/resend/", email_auth.resend, name="auth-email-resend"),
     path("auth/email/forgot/", email_auth.forgot, name="auth-email-forgot"),
     path("auth/email/reset/", email_auth.reset, name="auth-email-reset"),
+    path("auth/delete/", email_auth.delete_account, name="auth-delete"),
     path("auth/logout/", auth.logout_view, name="auth-logout"),
     path("auth/favorites/", auth.favorites, name="auth-favorites"),
     path("notifications/", views.notifications_view, name="notifications"),

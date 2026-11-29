@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Icon } from "../icons.jsx";
 import DiscordRoles from "./DiscordRoles.jsx";
+import DeleteAccount from "./DeleteAccount.jsx";
 import { FaceitIcon } from "./BrandIcons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 import "../styles/account.css";
@@ -513,6 +514,8 @@ export default function ProfileSettings({ user, onSaved, onOpenProfile }) {
           {saving ? "Saving…" : "Save changes"}
         </button>
       </div>
+
+      <DeleteAccount />
     </form>
   );
 }

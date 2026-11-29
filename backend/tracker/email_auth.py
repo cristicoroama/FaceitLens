@@ -226,3 +226,21 @@ def reset(request):
         identity.save(update_fields=["verified", "verified_at"])
     dj_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     return JsonResponse({"ok": True})
+
+
+@csrf_exempt
+@require_POST
+def delete_account(request):
+    if not _own_site(request):
+        return _fail("Not allowed.", 403)
+    if not request.user.is_authenticated:
+        return _fail("Not signed in.", 401)
+    if (_body(request).get("confirm") or "") != "DELETE":
+        return _fail("Confirmation missing.")
+    user = request.user
+    if user.is_superuser:
+        return _fail("Admin accounts can't be deleted from the site. Use the Django admin.", 403)
+    from django.contrib.auth import logout as dj_logout
+    dj_logout(request)
+    user.delete()
+    return JsonResponse({"ok": True})
