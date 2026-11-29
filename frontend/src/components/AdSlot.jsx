@@ -28,7 +28,7 @@ const FRAME_SRC =
   "https://case-ad.hunt.gg?code=FACEITLENS&campaign_id=6a7346946c23fb0012a60fd9";
 
 function Tag() {
-  return <span className="partner-tag">Sponsored</span>;
+  return <span className="partner-tag">Sponsored · 18+</span>;
 }
 
 function Art({ art, width, height }) {
