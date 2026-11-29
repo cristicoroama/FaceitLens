@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 
 import { SteamIcon, FaceitIcon } from "./BrandIcons.jsx";
 import SteamLoaderIcon from "./SteamLoaderIcon.jsx";
+import AuthModal from "./AuthModal.jsx";
+import "../styles/login-button.css";
 import { Icon } from "../icons.jsx";
 import { useFaceitLogin, FACEIT_LOGIN_URL, STEAM_LOGIN_URL } from "../lib/account-api.js";
 
@@ -15,6 +17,22 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
   const ref = useRef(null);
   const triggerRef = useRef(null);
   const faceitEnabled = useFaceitLogin();
+  const [auth, setAuth] = useState({ open: false, mode: "login", reset: null, notice: "" });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const uid = params.get("reset_uid");
+    const token = params.get("reset_token");
+    if (uid && token) {
+      window.history.replaceState(null, "", window.location.pathname);
+      setAuth({ open: true, mode: "reset", reset: { uid, token }, notice: "" });
+      return;
+    }
+    const login = params.get("login");
+    if (login === "verify_failed") {
+      setAuth({ open: true, mode: "login", reset: null, notice: "That confirmation link is invalid or expired. Sign in to get a new one." });
+    }
+  }, []);
 
   useEffect(() => {
     function onDoc(e) {
@@ -39,6 +57,32 @@ export default function AccountMenu({ user, onLogout, onSettings, onMyProfile, o
   if (!user) {
     return (
       <div className="acc-signin">
+        {/*
+        From Uiverse.io by ICX40 - https://uiverse.io/ICX40/weak-turtle-25
+        MIT License, Copyright (c) ICX40 (Eyad Kadry)
+        */}
+        <button
+          type="button"
+          className="lx-btn"
+          onClick={() => setAuth({ open: true, mode: "login", reset: null, notice: "" })}
+          aria-label="Sign in with email"
+          title="Sign in or create an account"
+        >
+          <span className="lx-fill" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+          <span className="lx-label" aria-hidden="true">Log in</span>
+          <span className="lx-ghost">Log in</span>
+        </button>
+        <AuthModal
+          open={auth.open}
+          initialMode={auth.mode}
+          reset={auth.reset}
+          notice={auth.notice}
+          onClose={() => setAuth((a) => ({ ...a, open: false }))}
+        />
         <a className="tb-btn steam-login" href={STEAM_LOGIN_URL} aria-label="Sign in with Steam">
           <SteamLoaderIcon size={20} />
           <span className="steam-login-label">Sign in with Steam</span>

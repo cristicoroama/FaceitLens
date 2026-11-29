@@ -1,0 +1,63 @@
+/*
+From Uiverse.io by ICX40 - https://uiverse.io/ICX40/weak-turtle-25
+MIT License, Copyright (c) ICX40 (Eyad Kadry)
+*/
+.lx-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 22px;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  transition: all 0.3s ease-out;
+  border: 2px solid var(--accent);
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.lx-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--on-accent);
+  background: var(--accent);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.lx-fill svg { width: 20px; height: 20px; }
+
+.lx-btn:hover .lx-fill { transform: translateX(0); }
+
+.lx-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  transition: all 0.3s ease;
+}
+
+.lx-btn:hover .lx-label { transform: translateX(100%); }
+
+.lx-ghost { position: relative; visibility: hidden; white-space: nowrap; }
+
+.lx-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-fill, .lx-label { transition: none; }
+}

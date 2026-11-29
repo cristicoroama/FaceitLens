@@ -1,0 +1,122 @@
+/*
+From Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/grumpy-fox-39
+MIT License, Copyright (c) Yaya12085 (Yaya Mohamed)
+*/
+.da-zone {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 22px; padding: 16px; border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--loss) 35%, var(--border));
+  background: color-mix(in srgb, var(--loss) 6%, transparent);
+}
+.da-zone-text { flex: 1; min-width: 220px; }
+.da-zone-text .ps-hint { margin: 4px 0 0; }
+.da-open {
+  padding: 9px 16px; border-radius: var(--r-sm); cursor: pointer; font-weight: 600; font-size: var(--fs-sm);
+  background: transparent; color: var(--loss); border: 1px solid color-mix(in srgb, var(--loss) 55%, transparent);
+}
+.da-open:hover { background: color-mix(in srgb, var(--loss) 12%, transparent); }
+
+.da-backdrop {
+  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px;
+  background: rgba(0, 0, 0, .6); backdrop-filter: blur(3px);
+}
+
+.da-card {
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-elev);
+  border: 1px solid var(--border);
+  text-align: left;
+  border-radius: 0.5rem;
+  max-width: 290px;
+  width: 100%;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.da-header {
+  padding: 1.25rem 1rem 1rem 1rem;
+  background-color: var(--bg-elev);
+}
+
+.da-image {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: color-mix(in srgb, var(--loss) 16%, transparent);
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+}
+
+.da-image svg {
+  color: var(--loss);
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.da-content {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.da-title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.da-message {
+  margin-top: 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.da-error { margin-top: 0.5rem; color: var(--loss); font-size: 0.8125rem; }
+
+.da-actions {
+  margin: 0.75rem 1rem;
+  background-color: transparent;
+}
+
+.da-delete {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  background-color: var(--loss);
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  justify-content: center;
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+
+.da-cancel {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-elev-2);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  justify-content: center;
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+
+.da-delete:disabled, .da-cancel:disabled { opacity: .6; cursor: default; }
+.da-delete:focus-visible, .da-cancel:focus-visible { outline: none; box-shadow: var(--focus-ring); }

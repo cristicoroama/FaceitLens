@@ -1,0 +1,161 @@
+/*
+From Uiverse.io by JohnnyCSilva - https://uiverse.io/JohnnyCSilva/bad-cheetah-74
+MIT License, Copyright (c) JohnnyCSilva (João Silva)
+*/
+.af-backdrop {
+  position: fixed; inset: 0; z-index: 120;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(0, 0, 0, .6); backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.af-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: 30px;
+  width: 450px;
+  max-width: 100%;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+}
+
+.af-form ::placeholder {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.af-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.af-title { font-size: 20px; font-weight: 700; color: var(--text); }
+.af-x {
+  width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--bg-elev-2); color: var(--text); font-size: 20px; line-height: 1;
+}
+.af-x:hover { background: var(--bg-elev-3); }
+
+.af-info { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(var(--accent-rgb), .1); color: var(--accent-soft); font-size: 14px; line-height: 1.5; }
+.af-error { margin: 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--loss) 12%, transparent); color: var(--loss); font-size: 14px; line-height: 1.5; }
+
+.af-flex-column > label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.af-inputForm {
+  border: 1.5px solid var(--border);
+  background: var(--bg-elev-2);
+  border-radius: 10px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  transition: 0.2s ease-in-out;
+  color: var(--text-dim);
+}
+
+.af-inputForm svg { flex-shrink: 0; fill: currentColor; }
+
+.af-input {
+  margin-left: 10px;
+  border-radius: 10px;
+  border: none;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.af-input:focus {
+  outline: none;
+}
+
+.af-inputForm:focus-within {
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+}
+
+.af-flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.af-flex-row > div { display: flex; align-items: center; gap: 6px; }
+
+.af-flex-row > div > label {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.af-span {
+  font-size: 14px;
+  margin-left: 5px;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.af-link { background: none; border: 0; padding: 0; font-family: inherit; }
+.af-link:hover { text-decoration: underline; }
+.af-resend { align-self: flex-start; margin-left: 0; }
+
+.af-button-submit {
+  margin: 20px 0 10px 0;
+  background-color: var(--accent);
+  border: none;
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 10px;
+  height: 50px;
+  width: 100%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.af-button-submit:disabled { opacity: .7; cursor: default; }
+
+.af-p {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.af-btn {
+  margin-top: 10px;
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elev-2);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.af-btn:hover {
+  border: 1px solid var(--accent);
+  color: var(--text);
+}
+
+.af-form :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.af-form input[type="checkbox"] { accent-color: var(--accent); }
+.af-button-submit:hover:not(:disabled) { background-color: var(--accent-soft); }
+
+@media (max-width: 480px) {
+  .af-form { padding: 22px; }
+}
