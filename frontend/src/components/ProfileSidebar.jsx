@@ -1,7 +1,16 @@
+import { useState } from "react";
 import Activity from "./Activity.jsx";
 import BanStatus from "./BanStatus.jsx";
 import { FaceitLevel } from "./RankIcons.jsx";
 import { DEFAULT_LOCALE, makeT } from "../i18n.js";
+
+function MateAvatar({ src, nick }) {
+  const [broken, setBroken] = useState(false);
+  if (!src || broken) {
+    return <span className="dlist-av dlist-av-empty" aria-hidden="true">{(nick || "?").slice(0, 1).toUpperCase()}</span>;
+  }
+  return <img className="dlist-av" src={src} alt="" loading="lazy" onError={() => setBroken(true)} />;
+}
 
 function Bar({ pct, tone }) {
   const v = Math.max(0, Math.min(100, Number(pct) || 0));
@@ -93,9 +102,7 @@ export default function ProfileSidebar({ player, onPick, onTab, gameView = "cs2"
           <ul className="dlist">
             {mates.map((m) => (
               <li className="dlist-row" key={m.nickname}>
-                {m.avatar
-                  ? <img className="dlist-av" src={m.avatar} alt="" loading="lazy" />
-                  : <span className="dlist-av dlist-av-empty" aria-hidden="true">{m.nickname.slice(0, 1).toUpperCase()}</span>}
+                <MateAvatar src={m.avatar} nick={m.nickname} />
                 <div className="dlist-main">
                   <div className="dlist-name" title={m.nickname}>{m.nickname}</div>
                   <div className="dlist-sub">

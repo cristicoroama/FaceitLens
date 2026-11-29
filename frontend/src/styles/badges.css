@@ -73,7 +73,7 @@
 .dlist-av-empty { display: grid; place-items: center; font-weight: 800; color: var(--text-dim); }
 .dlist-main { min-width: 0; }
 .dlist-name { font-weight: 600; font-size: var(--fs-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dlist-sub { font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-dim); margin-top: 2px; }
+.dlist-sub { font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dlist-sub .pos { color: var(--win); }
 .dlist-sub .neg { color: var(--loss); }
 .dlist-btn {

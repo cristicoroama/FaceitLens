@@ -28,7 +28,7 @@ export function PlayerChip({ nick, info, onPick }) {
   return (
     <button className="recent-chip hp-chip" onClick={() => onPick(nick)}>
       {info?.avatar
-        ? <img className="hp-av" src={info.avatar} alt="" loading="lazy" />
+        ? <img className="hp-av" src={info.avatar} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} />
         : <span className="hp-av hp-av-empty" aria-hidden="true">{nick.slice(0, 1).toUpperCase()}</span>}
       <span>{nick}</span>
       {info?.country && <Flag country={info.country} size={16} />}
@@ -59,7 +59,7 @@ export function PopularPlayers({ lang, onPick, label }) {
             href={localePath(lang, `/player/${encodeURIComponent(p.nickname)}`)}
             onClick={(e) => { if (isPlainClick(e)) { e.preventDefault(); onPick(p.nickname); } }}
           >
-            {p.avatar ? <img className="hp-av" src={p.avatar} alt="" loading="lazy" /> : <span className="hp-av hp-av-empty" aria-hidden="true">{p.nickname.slice(0, 1).toUpperCase()}</span>}
+            {p.avatar ? <img className="hp-av" src={p.avatar} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <span className="hp-av hp-av-empty" aria-hidden="true">{p.nickname.slice(0, 1).toUpperCase()}</span>}
             <span className="hp-name">{p.nickname}</span>
             {p.country && <Flag country={p.country} size={15} />}
             {p.level ? <FaceitLevel level={p.level} size={24} /> : null}
