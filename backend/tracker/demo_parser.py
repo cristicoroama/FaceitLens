@@ -54,7 +54,7 @@ def get_demo_url(match_id: str, api_key: str) -> str | None:
     return urls[0] if urls else None
 
 
-DOWNLOADS_API = "https://open.faceit.com/download/v2/demos/download-url"
+DOWNLOADS_API = "https://open.faceit.com/download/v2/demos/download"
 
 
 class DemoAccessDenied(RuntimeError):
@@ -72,7 +72,7 @@ def resolve_download_url(resource_url: str, api_key: str) -> str:
     if r.status_code in (401, 403):
         raise DemoAccessDenied(
             "FACEIT refused the demo download. This API key needs Downloads API access "
-            "(request it on developers.faceit.com) or set FACEIT_DOWNLOADS_KEY."
+            f"(apply at https://fce.gg/downloads-api-application) or set FACEIT_DOWNLOADS_KEY. HTTP {r.status_code}"
         )
     r.raise_for_status()
     payload = r.json().get("payload") or {}
