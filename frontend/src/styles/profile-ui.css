@@ -1,10 +1,9 @@
-.ps-layout { display: grid; grid-template-columns: 300px minmax(0, 720px); gap: 24px; align-items: start; justify-content: center; }
+.ps-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 24px; }
 .ps-side { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 18px; align-items: center; }
 .ps-layout .ps-wrap { max-width: none; }
 @media (max-width: 1080px) {
-  .ps-layout { grid-template-columns: minmax(0, 720px); }
+  .ps-layout { grid-template-columns: minmax(0, 1fr); }
   .ps-side { position: static; }
-  .smenu { display: none; }
 }
 
 /*

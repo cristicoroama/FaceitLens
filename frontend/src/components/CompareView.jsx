@@ -34,7 +34,7 @@ function bestIndexes(players, row) {
   const target = row.better === "high" ? Math.max(...valid) : Math.min(...valid);
   const out = new Set();
   nums.forEach((n, i) => { if (n === target) out.add(i); });
-  return out;
+  return out.size === valid.length ? new Set() : out;
 }
 
 export default function CompareView({ players, onPick }) {

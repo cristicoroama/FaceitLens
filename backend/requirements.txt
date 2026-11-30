@@ -15,3 +15,4 @@ Pillow>=10.2
 # Only needed by the worker that runs `manage.py parse_demos`, not by the web
 # process — keep it optional if your web host is memory-constrained.
 demoparser2>=0.41
+zstandard>=0.22
