@@ -54,13 +54,41 @@ def get_demo_url(match_id: str, api_key: str) -> str | None:
     return urls[0] if urls else None
 
 
+DOWNLOADS_API = "https://open.faceit.com/download/v2/demos/download-url"
+
+
+class DemoAccessDenied(RuntimeError):
+    pass
+
+
+def resolve_download_url(resource_url: str, api_key: str) -> str:
+    key = os.environ.get("FACEIT_DOWNLOADS_KEY") or api_key
+    r = requests.post(
+        DOWNLOADS_API,
+        headers={"Authorization": f"Bearer {key}"},
+        json={"resource_url": resource_url},
+        timeout=20,
+    )
+    if r.status_code in (401, 403):
+        raise DemoAccessDenied(
+            "FACEIT refused the demo download. This API key needs Downloads API access "
+            "(request it on developers.faceit.com) or set FACEIT_DOWNLOADS_KEY."
+        )
+    r.raise_for_status()
+    payload = r.json().get("payload") or {}
+    signed = payload.get("download_url")
+    if not signed:
+        raise RuntimeError("FACEIT Downloads API returned no download_url")
+    return signed
+
+
 def download_demo(url: str, dest_dir: str) -> str:
     """
     Download a (possibly gzipped) demo and return the path to the .dem file.
     FACEIT serves demos as `.dem.gz`.
     """
     os.makedirs(dest_dir, exist_ok=True)
-    raw_path = os.path.join(dest_dir, "match.dem.gz")
+    raw_path = os.path.join(dest_dir, "match.dem.raw")
     with requests.get(url, stream=True, timeout=120) as r:
         r.raise_for_status()
         with open(raw_path, "wb") as f:
@@ -70,12 +98,18 @@ def download_demo(url: str, dest_dir: str) -> str:
     dem_path = os.path.join(dest_dir, "match.dem")
     # Gunzip if it really is gzip (magic bytes 1f 8b), else it's already a .dem.
     with open(raw_path, "rb") as f:
-        magic = f.read(2)
-    if magic == b"\x1f\x8b":
+        magic = f.read(4)
+    if magic[:2] == b"\x1f\x8b":
         with gzip.open(raw_path, "rb") as src, open(dem_path, "wb") as dst:
             shutil.copyfileobj(src, dst)
+    elif magic == b"\x28\xb5\x2f\xfd":
+        import zstandard
+        with open(raw_path, "rb") as src, open(dem_path, "wb") as dst:
+            zstandard.ZstdDecompressor().copy_stream(src, dst)
     else:
         os.replace(raw_path, dem_path)
+    if os.path.exists(raw_path):
+        os.remove(raw_path)
     return dem_path
 
 
@@ -602,6 +636,7 @@ def stats_for_match(match_id: str, api_key: str) -> dict:
     url = meta["demo_url"]
     if not url:
         raise RuntimeError(f"No demo available for match {match_id}")
+    url = resolve_download_url(url, api_key)
     tmp = tempfile.mkdtemp(prefix="faceitlens_demo_")
     try:
         dem = download_demo(url, tmp)
