@@ -18,3 +18,6 @@ html.ds .player-hero.has-card .ph-cover img { filter: brightness(0.7); }
 }
 .ph-badge:hover { transform: translateY(-2px) scale(1.12); }
 @media (max-width: 640px) { .ph-badge { width: 26px; height: 26px; } }
+
+.ph-top > .ph-avatar { align-self: flex-start; margin-top: 4px; }
+.ph-top > .ph-avatar.has-frame { margin-top: 14px; }
