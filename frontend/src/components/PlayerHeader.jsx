@@ -1,5 +1,4 @@
 import CountUp from "./CountUp.jsx";
-import LevelProgress from "./LevelProgress.jsx";
 import LiveMatch from "./LiveMatch.jsx";
 import { FaceitLevel, Flag, ChallengerBadge } from "./RankIcons.jsx";
 import { SteamIcon, FaceitIcon, TwitchIcon } from "./BrandIcons.jsx";
@@ -525,21 +524,6 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
           playerId={player.player_id}
           initial={player.live}
           nickname={player.nickname}
-        />
-      </div>
-
-      {/* level progress lives inside the hero now */}
-      <div className="ph-progress">
-        {/* No `challenger` prop: the badge is already up beside the ELO, and
-            rendering it here too put the same "#236" twice on one card, two
-            rows apart. LevelProgress falls back to its normal current-level
-            tick without it. */}
-        <LevelProgress
-          elo={player.elo}
-          level={player.skill_level}
-          bare
-          percentile={pct}
-          region={player.region}
         />
       </div>
 
