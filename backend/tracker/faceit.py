@@ -288,6 +288,37 @@ def _cdn(url):
     return url if _CDN_RE.match(url) else None
 
 
+def cover_tone(url):
+    url = _cdn(url)
+    if not url:
+        return None
+    import hashlib
+    key = "faceit:covertone:" + hashlib.sha1(url.encode()).hexdigest()
+    hit = cache.get(key)
+    if hit is not None:
+        return hit or None
+    try:
+        resp = requests.get(url, timeout=4, stream=True, headers={"User-Agent": "faceit-lens.com"})
+        if resp.status_code != 200:
+            cache.set(key, "", COSMETICS_TTL)
+            return None
+        data = resp.raw.read(6 * 1024 * 1024, decode_content=True)
+        from io import BytesIO
+        from PIL import Image
+        img = Image.open(BytesIO(data))
+        img.seek(0)
+        img = img.convert("L").resize((32, 18))
+        px = list(img.getdata())
+        left = [px[y * 32 + x] for y in range(18) for x in range(20)]
+        mean = sum(left) / len(left)
+        bright = sum(1 for v in left if v > 190) / len(left)
+        tone = "light" if mean > 135 or bright > 0.35 else "dark"
+    except Exception:
+        return None
+    cache.set(key, tone, 7 * 24 * 60 * 60)
+    return tone
+
+
 def get_cosmetics(player_id):
     if not player_id:
         return None
@@ -3975,7 +4006,7 @@ def build_player_summary(nickname):
     # spend their lives waiting on FACEIT, so a thread costs nothing; sizing
     # the pool below the number of tasks just makes the last one queue behind
     # a call that takes three round-trips.
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         f_stats = pool.submit(get_player_stats, player_id)
         # 250 rather than 30, to match the stats window: the hub breakdown
         # joins these two on match id, and a stat with no history row beside it
@@ -4005,6 +4036,7 @@ def build_player_summary(nickname):
         # would be two round-trips for one response.
         f_internal = pool.submit(get_internal_profile, player.get("nickname"))
         f_cosmetics = pool.submit(get_cosmetics, player_id)
+        f_tone = pool.submit(cover_tone, player.get("cover_featured_image") or player.get("cover_image"))
 
         stats = f_stats.result()
         history_all = f_history.result()
@@ -4022,6 +4054,7 @@ def build_player_summary(nickname):
         internal = f_internal.result() or {}
         twitch = internal.get("twitch")
         cosmetics = f_cosmetics.result()
+        cover_tone_value = f_tone.result()
 
     # The first page of recent_all is the same data a separate
     # get_match_stats(limit=50) would return, so slice it instead of re-asking.
@@ -4129,6 +4162,7 @@ def build_player_summary(nickname):
         # cover_image, with cover_featured_image as the (rarer) editorial one.
         # Both are often "" rather than absent, so normalise to None.
         "cover": player.get("cover_featured_image") or player.get("cover_image") or None,
+        "cover_tone": cover_tone_value,
         # The API hands back faceit_url with a literal "{lang}" placeholder,
         # so it 404s if passed through untouched.
         "faceit_url": (player.get("faceit_url") or "").replace("{lang}", "en") or None,

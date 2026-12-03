@@ -190,7 +190,7 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
   const coverSrc = card?.animated || card?.image || player.cover;
 
   return (
-    <div className={`player-hero ${coverSrc ? "has-cover" : ""} ${card ? "has-card" : ""}`}>
+    <div className={`player-hero ${coverSrc ? "has-cover" : ""} ${card ? "has-card" : ""} ${!card && player.cover_tone === "light" ? "cover-light" : ""}`}>
       {/* The player's own FACEIT banner. Decorative, so it carries no alt text
           and never blocks the header: if the image 404s it just removes
           itself and the plain card underneath is what's left. */}
