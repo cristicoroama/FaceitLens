@@ -377,7 +377,7 @@ def get_internal_profile(nickname):
     """
     if not nickname:
         return None
-    key = f"faceit:internal2:{str(nickname).lower()}"
+    key = f"faceit:internal3:{str(nickname).lower()}"
     hit = cache.get(key)
     if hit is not None:
         return hit or None
@@ -415,7 +415,16 @@ def get_internal_profile(nickname):
         t for t in (payload.get("tags") or [])
         if isinstance(t, str) and (t.startswith("PIN_") or t.startswith("season"))
     ][:200]
-    out = {"twitch": handle[:64] if handle else None, "created_at": created, "tags": tags}
+    friends = [f for f in (payload.get("friends") or []) if isinstance(f, str) and len(f) <= 64][:1500]
+    cs2_internal = (payload.get("games") or {}).get("cs2") or {}
+    region_at = _iso_or_none(cs2_internal.get("region_updated_at_v2") or cs2_internal.get("region_updated_at"))
+    out = {
+        "twitch": handle[:64] if handle else None,
+        "created_at": created,
+        "tags": tags,
+        "friends": friends,
+        "region_updated_at": region_at,
+    }
     cache.set(key, out, TWITCH_TTL)
     return out
 
@@ -2285,11 +2294,18 @@ def get_match_room(raw):
         league_id = _league_for_matchmaking(meta.get("competition_id"))
         season = _current_season(league_id) if league_id else None
 
-    elo_by_id, recent_by_id, placement_by_id = {}, {}, {}
+    elo_by_id, recent_by_id, placement_by_id, internal_by_id = {}, {}, {}, {}
+    nick_by_id = {r.get("player_id"): r.get("nickname") for rs in rosters.values() for r in rs if r.get("player_id")}
     if ids:
-        with ThreadPoolExecutor(max_workers=min(10, len(ids) * 2)) as pool:
+        with ThreadPoolExecutor(max_workers=min(16, len(ids) * 3)) as pool:
             elo_futs = {pid: pool.submit(_player_elo_level, pid) for pid in ids}
             rec_futs = {pid: pool.submit(_player_recent, pid) for pid in ids}
+            int_futs = {pid: pool.submit(get_internal_profile, nick_by_id.get(pid)) for pid in ids if nick_by_id.get(pid)}
+            for pid, fut in int_futs.items():
+                try:
+                    internal_by_id[pid] = fut.result() or {}
+                except Exception:
+                    internal_by_id[pid] = {}
             plc_futs = (
                 {pid: pool.submit(_placement, league_id, season, pid) for pid in ids}
                 if (league_id and season) else {}
@@ -2388,6 +2404,7 @@ def get_match_room(raw):
 
     t1 = build_team("faction1")
     t2 = build_team("faction2")
+    cross_friends = _annotate_social(t1, t2, internal_by_id)
 
     # Win probability: FACEIT's if they published one, ours only as a fallback.
     #
@@ -2523,7 +2540,70 @@ def get_match_room(raw):
         "season": season,
         "prob2": (100 - prob1) if prob1 is not None else None,
         "awards": awards,
+        "cross_friends": cross_friends,
     }
+
+
+REGION_RECENT_DAYS = 45
+
+
+def _annotate_social(t1, t2, internal_by_id):
+    friends = {pid: set(v.get("friends") or []) for pid, v in internal_by_id.items()}
+
+    def linked(a, b):
+        return b in friends.get(a, ()) or a in friends.get(b, ())
+
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    for team in (t1, t2):
+        players = team["players"]
+        parent = {p["player_id"]: p["player_id"] for p in players if p.get("player_id")}
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        for i, a in enumerate(players):
+            for b in players[i + 1:]:
+                pa, pb = a.get("player_id"), b.get("player_id")
+                if pa and pb and linked(pa, pb):
+                    parent[find(pa)] = find(pb)
+
+        groups = {}
+        for p in players:
+            if p.get("player_id"):
+                groups.setdefault(find(p["player_id"]), []).append(p)
+        parties = [g for g in groups.values() if len(g) > 1]
+        parties.sort(key=len, reverse=True)
+        team["parties"] = [[m["nickname"] for m in g] for g in parties]
+        for idx, g in enumerate(parties, start=1):
+            for m in g:
+                m["party"] = idx
+                m["party_with"] = [o["nickname"] for o in g if o is not m]
+
+        for p in players:
+            info = internal_by_id.get(p.get("player_id")) or {}
+            changed = info.get("region_updated_at")
+            created = info.get("created_at")
+            p["region_changed_at"] = changed
+            recent = False
+            try:
+                if changed and created:
+                    c = datetime.strptime(changed, "%Y-%m-%dT%H:%M:%SZ")
+                    a = datetime.strptime(created, "%Y-%m-%dT%H:%M:%SZ")
+                    recent = (now - c).days <= REGION_RECENT_DAYS and (c - a).days > 7
+            except ValueError:
+                recent = False
+            p["region_recent"] = recent
+
+    cross = []
+    for a in t1["players"]:
+        for b in t2["players"]:
+            pa, pb = a.get("player_id"), b.get("player_id")
+            if pa and pb and linked(pa, pb):
+                cross.append([a["nickname"], b["nickname"]])
+    return cross
 
 
 def build_squad_stats(nicknames):
