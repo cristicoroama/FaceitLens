@@ -3,6 +3,7 @@ Service that talks to the FACEIT Data API v4.
 Docs: https://developers.faceit.com/docs/tools/data-api
 """
 import os
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -277,6 +278,59 @@ INTERNAL_BASE = "https://api.faceit.com"
 TWITCH_TTL = 12 * 60 * 60
 
 
+COSMETICS_URL = "https://www.faceit.com/api/cosmetic-items/v2/users/{}/cosmetic-items"
+COSMETICS_TTL = 6 * 60 * 60
+_CDN_RE = re.compile(r"^https://(distribution\.faceit-cdn\.net|cdn\.faceit\.com|assets\.faceit-cdn\.net)/[\w./-]+$")
+
+
+def _cdn(url):
+    url = (url or "").strip()
+    return url if _CDN_RE.match(url) else None
+
+
+def get_cosmetics(player_id):
+    if not player_id:
+        return None
+    key = f"faceit:cosmetics:{player_id}"
+    hit = cache.get(key)
+    if hit is not None:
+        return hit or None
+    try:
+        resp = requests.get(
+            COSMETICS_URL.format(player_id),
+            params={"active": "true", "offset": 0, "limit": 20},
+            timeout=4,
+            headers={"User-Agent": "faceit-lens.com"},
+        )
+        if resp.status_code != 200:
+            cache.set(key, {}, COSMETICS_TTL)
+            return None
+        items = (resp.json() or {}).get("payload") or []
+    except Exception:
+        return None
+
+    out = {}
+    for it in items:
+        if not it.get("active"):
+            continue
+        props = it.get("cosmetic_properties") or {}
+        name = str(it.get("name") or "")[:80]
+        card = props.get("profile_card")
+        frame = props.get("avatar_frame")
+        if card and "card" not in out:
+            image = _cdn(card.get("background_url")) or _cdn(card.get("profile_url"))
+            animated = _cdn(card.get("animated_background_url")) or _cdn(card.get("animated_profile_url"))
+            if image or animated:
+                out["card"] = {"name": name, "image": image, "animated": animated}
+        if frame and "frame" not in out:
+            image = _cdn(frame.get("frame_large_url")) or _cdn(frame.get("frame_medium_url"))
+            animated = _cdn(frame.get("animated_frame_large_url")) or _cdn(frame.get("animated_frame_medium_url"))
+            if image or animated:
+                out["frame"] = {"name": name, "image": image, "animated": animated}
+    cache.set(key, out, COSMETICS_TTL)
+    return out or None
+
+
 def get_internal_profile(nickname):
     """Trimmed payload from FACEIT's internal user endpoint, or None.
 
@@ -292,7 +346,7 @@ def get_internal_profile(nickname):
     """
     if not nickname:
         return None
-    key = f"faceit:internal:{str(nickname).lower()}"
+    key = f"faceit:internal2:{str(nickname).lower()}"
     hit = cache.get(key)
     if hit is not None:
         return hit or None
@@ -326,7 +380,11 @@ def get_internal_profile(nickname):
     # checked; created_at is the one that means what it says.
     created = _iso_or_none(payload.get("created_at") or payload.get("activated_at"))
 
-    out = {"twitch": handle[:64] if handle else None, "created_at": created}
+    tags = [
+        t for t in (payload.get("tags") or [])
+        if isinstance(t, str) and (t.startswith("PIN_") or t.startswith("season"))
+    ][:200]
+    out = {"twitch": handle[:64] if handle else None, "created_at": created, "tags": tags}
     cache.set(key, out, TWITCH_TTL)
     return out
 
@@ -3946,6 +4004,7 @@ def build_player_summary(nickname):
         # date. Both come from the same internal endpoint, so asking twice
         # would be two round-trips for one response.
         f_internal = pool.submit(get_internal_profile, player.get("nickname"))
+        f_cosmetics = pool.submit(get_cosmetics, player_id)
 
         stats = f_stats.result()
         history_all = f_history.result()
@@ -3962,6 +4021,7 @@ def build_player_summary(nickname):
         steam = f_steam.result()
         internal = f_internal.result() or {}
         twitch = internal.get("twitch")
+        cosmetics = f_cosmetics.result()
 
     # The first page of recent_all is the same data a separate
     # get_match_stats(limit=50) would return, so slice it instead of re-asking.
@@ -4058,6 +4118,7 @@ def build_player_summary(nickname):
         logger.warning("could not record tracked player %s", player_id, exc_info=True)
 
     from . import allstar as _allstar
+    from . import badges as _badges
     from . import skills as _skills
     result = {
         "player_id": player_id,
@@ -4083,6 +4144,8 @@ def build_player_summary(nickname):
         "created_at": internal.get("created_at"),
         "steam_id": steam_id,
         "memberships": player.get("memberships", []),
+        "cosmetics": cosmetics,
+        "badges": _badges.from_tags(internal.get("tags"), cs2.get("skill_level")),
         # Linked third-party accounts, from two different places because FACEIT
         # splits them: `steam` comes from the public API, `twitch` only exists
         # on the internal one (see get_internal_profile). Merged into one map so

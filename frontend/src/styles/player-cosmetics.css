@@ -1,0 +1,20 @@
+.ph-avatar.has-frame::before { display: none; }
+.ph-avatar.has-frame > img,
+.ph-avatar.has-frame > .ph-avatar-empty { border-radius: 50%; }
+.ph-frame {
+  position: absolute; inset: -18%; z-index: 2; pointer-events: none;
+  display: block;
+}
+.ph-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ph-avatar.has-frame .ph-lvl { z-index: 3; }
+.player-hero.has-card .ph-cover img { filter: brightness(0.62); object-position: center; }
+html.ds .player-hero.has-card .ph-cover img { filter: brightness(0.7); }
+
+.ph-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ph-badge {
+  width: 30px; height: 30px; object-fit: contain; display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
+  transition: transform .15s ease;
+}
+.ph-badge:hover { transform: translateY(-2px) scale(1.12); }
+@media (max-width: 640px) { .ph-badge { width: 26px; height: 26px; } }
