@@ -6,6 +6,7 @@ import { SteamIcon, FaceitIcon, TwitchIcon } from "./BrandIcons.jsx";
 import { DATE_LOCALE, DEFAULT_LOCALE, makeT } from "../i18n.js";
 import { useEffect, useState } from "react";
 import { API_BASE } from "../api.js";
+import "../styles/player-cosmetics.css";
 import { teamLogo } from "../team-logos.js";
 
 /* FACEIT's Challenger badge goes to the top 1,000 of a region's level-10
@@ -185,15 +186,19 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
       : "neg"
     : undefined;
 
+  const card = player.cosmetics?.card;
+  const frame = player.cosmetics?.frame;
+  const coverSrc = card?.animated || card?.image || player.cover;
+
   return (
-    <div className={`player-hero ${player.cover ? "has-cover" : ""}`}>
+    <div className={`player-hero ${coverSrc ? "has-cover" : ""} ${card ? "has-card" : ""}`}>
       {/* The player's own FACEIT banner. Decorative, so it carries no alt text
           and never blocks the header: if the image 404s it just removes
           itself and the plain card underneath is what's left. */}
-      {player.cover && (
-        <div className="ph-cover" aria-hidden="true">
+      {coverSrc && (
+        <div className="ph-cover" aria-hidden="true" title={card?.name || undefined}>
           <img
-            src={player.cover}
+            src={coverSrc}
             alt=""
             loading="lazy"
             onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
@@ -202,11 +207,20 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
       )}
 
       <div className="ph-top">
-        <div className="ph-avatar">
+        <div className={`ph-avatar ${frame ? "has-frame" : ""}`}>
           {player.avatar ? (
             <img src={player.avatar} alt={player.nickname} />
           ) : (
             <div className="ph-avatar-empty" />
+          )}
+          {frame && (
+            <span className="ph-frame" title={frame.name}>
+              <img
+                src={frame.animated || frame.image}
+                alt=""
+                onError={(e) => { e.currentTarget.parentElement.closest(".ph-avatar")?.classList.remove("has-frame"); e.currentTarget.parentElement.remove(); }}
+              />
+            </span>
           )}
         </div>
 
@@ -355,6 +369,23 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
               </span>
             )}
           </div>
+
+          {player.badges?.length > 0 && (
+            <div className="ph-badges" role="list" aria-label="FACEIT badges">
+              {player.badges.map((b) => (
+                <img
+                  key={b.id}
+                  role="listitem"
+                  className="ph-badge"
+                  src={b.url}
+                  alt={b.title}
+                  title={b.title}
+                  loading="lazy"
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                />
+              ))}
+            </div>
+          )}
 
           {/* Straight through to the source profiles. Each only renders when we
               actually have the id — a dead link is worse than no link. */}
