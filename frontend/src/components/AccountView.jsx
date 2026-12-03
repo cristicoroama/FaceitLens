@@ -6,7 +6,7 @@ import { CsrepCredit } from "./CsrepStats.jsx";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
 
-export default function AccountView({ nickname }) {
+export default function AccountView({ nickname, only }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [retrying, setRetrying] = useState(false);
@@ -48,6 +48,10 @@ export default function AccountView({ nickname }) {
 
   const inv = data.inventory;
 
+  if (only === "inventory") {
+    return <Inventory inventory={inv} onRetry={() => load(true)} retrying={retrying} />;
+  }
+
   return (
     <div className="account-layout">
       <div className="account-left">
@@ -62,7 +66,7 @@ export default function AccountView({ nickname }) {
             <CsrepCredit attribution={data.csrep_medals.attribution} note="Medals via CSRep." />
           </>
         )}
-        <Inventory inventory={inv} onRetry={() => load(true)} retrying={retrying} />
+        {only !== "trust" && <Inventory inventory={inv} onRetry={() => load(true)} retrying={retrying} />}
       </div>
     </div>
   );

@@ -1,0 +1,25 @@
+.mr-party {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1px 6px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; letter-spacing: .03em; line-height: 16px;
+  border: 1px solid currentColor; background: color-mix(in srgb, currentColor 14%, transparent);
+  white-space: nowrap;
+}
+.mr-party-1 { color: var(--accent); }
+.mr-party-2 { color: #38bdf8; }
+.mr-party-3 { color: #a78bfa; }
+.mr-party-4 { color: #34d399; }
+.mr-team-parties { display: inline-flex; gap: 6px; margin-left: 8px; flex-wrap: wrap; }
+.mr-region-new {
+  padding: 1px 6px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; letter-spacing: .03em; line-height: 16px;
+  color: #fbbf24; border: 1px solid #fbbf2466; background: #fbbf241a;
+  white-space: nowrap;
+}
+.mr-cross-friends {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 12px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg-elev);
+  color: var(--text-dim); font-size: 13px;
+}
+.mr-cross-friends svg { color: var(--accent); flex-shrink: 0; }

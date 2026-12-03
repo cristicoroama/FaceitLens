@@ -4,6 +4,7 @@ import { ResultChip } from "./FormStrip.jsx";
 import { mapKey, mapLabel, MapIcon } from "../map-art.jsx";
 import { Icon } from "../icons.jsx";
 import csrepLogo from "../assets/csrep-logo.webp";
+import "../styles/match-social.css";
 import "../styles/match.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
@@ -163,6 +164,26 @@ function PlayerRow({ p, onPick, top, disclaimer }) {
             <span className="mr-p-nick">{p.nickname || "—"}</span>
             {p.stand_in && (
               <span className="mr-standin" title="Standing in for this match">SUB</span>
+            )}
+            {p.party && (
+              <span
+                className={`mr-party mr-party-${((p.party - 1) % 4) + 1}`}
+                title={`FACEIT friends with ${p.party_with.join(", ")} — likely queued together`}
+              >
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+                  <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+                </svg>
+                P{p.party}
+              </span>
+            )}
+            {p.region_recent && (
+              <span
+                className="mr-region-new"
+                title={`Changed region on ${new Date(p.region_changed_at).toLocaleDateString()} — new region, ELO may not reflect this ladder yet`}
+              >
+                NEW REGION
+              </span>
             )}
             <DivisionBadge placement={p.placement} />
             {/* The highest ELO in the room, not just on this team — the one
@@ -674,6 +695,15 @@ function Team({ team, onPick, side, topElo, disclaimer }) {
         <div className="mr-team-id">
           <span className="mr-team-name">{team.name}</span>
           <TeamAgg team={team} />
+          {team.parties?.length > 0 && (
+            <span className="mr-team-parties">
+              {team.parties.map((g, i) => (
+                <span key={i} className={`mr-party mr-party-${(i % 4) + 1}`} title={g.join(", ")}>
+                  Party of {g.length}
+                </span>
+              ))}
+            </span>
+          )}
         </div>
         <span className="mr-team-avg">
           {team.avg_elo ?? "—"} <small>avg elo</small>
@@ -1176,6 +1206,17 @@ export default function MatchRoom({ onPick }) {
             </>
           ) : (
             <>
+              {data.cross_friends?.length > 0 && (
+                <div className="mr-cross-friends">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <span>
+                    Friends on opposite teams:{" "}
+                    {data.cross_friends.map(([a, b]) => `${a} ↔ ${b}`).join(", ")}
+                  </span>
+                </div>
+              )}
               <div className="mr-grid">
                 <Team team={data.team1} onPick={onPick} side="a" topElo={topElo}
                       disclaimer={data.csrep?.attribution?.disclaimer} />

@@ -300,7 +300,7 @@ function applyMeta(title, desc, { robots = "index, follow", lang = DEFAULT_LOCAL
   upsertMeta("name", "twitter:image", img);
 }
 
-const PRIMARY_TABS = ["overview", "matches", "maps", "teammates", "season", "analysis"];
+const PRIMARY_TABS = ["overview", "matches", "maps", "teammates", "season", "analysis", "inventory"];
 const MORE_TABS = ["demos", "hubs", "highlights", "activity", "compare", "bans", "leetify", "csrep", "clips", "hltv", "steam", "met", "nicknames"];
 const TAB_ALIASES = { account: "bans", trust: "bans" };
 
@@ -308,6 +308,7 @@ function tabLabels(t) {
   return {
     overview: t("tab.overview"), matches: t("tab.matches"), maps: t("tab.maps"),
     teammates: t("tab.teammates"), season: t("tab.season"), analysis: t("tab.analysis"),
+    inventory: t("tab.inventory"),
     hubs: t("tab.hubs"), highlights: t("tab.highlights"), activity: t("tab.activity"),
     compare: t("tab.compare"), bans: t("tab.bansTrust"), leetify: t("tab.leetify"),
     csrep: t("tab.csrep"), clips: t("tab.clips"), hltv: t("tab.hltv"), steam: t("tab.steam"),
@@ -957,9 +958,11 @@ export default function App({ lang = DEFAULT_LOCALE }) {
         return (
           <>
             <BanStatus bans={data.bans} steam={data.steam} />
-            <AccountView nickname={data.nickname} />
+            <AccountView nickname={data.nickname} only="trust" />
           </>
         );
+      case "inventory":
+        return <AccountView nickname={data.nickname} only="inventory" />;
       case "leetify":
         return <LeetifyStats nickname={data.nickname} />;
       case "csrep":
