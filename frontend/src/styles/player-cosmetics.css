@@ -21,3 +21,13 @@ html.ds .player-hero.has-card .ph-cover img { filter: brightness(0.7); }
 
 .ph-top > .ph-avatar { align-self: flex-start; margin-top: 4px; }
 .ph-top > .ph-avatar.has-frame { margin-top: 14px; }
+
+.player-hero.cover-light .ph-cover img { filter: grayscale(0.25) brightness(0.38) contrast(1.05); }
+.player-hero.cover-light .ph-cover::after {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--bg-elev) 70%, transparent) 0%,
+    color-mix(in srgb, var(--bg-elev) 40%, transparent) 55%,
+    color-mix(in srgb, var(--bg-elev) 55%, transparent) 100%);
+}
+.player-hero.has-cover .ph-info,
+.player-hero.has-cover .ph-elo { text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
