@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
 import { CLASH_LINK } from "../links.js";
 import CasesButton from "./CasesButton.jsx";
+import MegaMenu, { MenuButton } from "./MegaMenu.jsx";
 
 import { Icon } from "../icons.jsx";
 import { ALL_LOCALES, DEFAULT_LOCALE, LOCALE_NAMES, localePath, makeT } from "../i18n.js";
@@ -47,7 +48,9 @@ export default function TopNav({
 }) {
   const [open, setOpen] = useState(null);
   const [drawer, setDrawer] = useState(false);
+  const [mega, setMega] = useState(false);
   const navRef = useRef(null);
+  const megaRef = useRef(null);
   const langRef = useRef(null);
   const drawerRef = useRef(null);
   const triggers = useRef({});
@@ -81,6 +84,23 @@ export default function TopNav({
   }, [open]);
 
   useEffect(() => {
+    if (!mega) return undefined;
+    const onDoc = (e) => {
+      if (navRef.current?.contains(e.target) || megaRef.current?.contains(e.target)) return;
+      setMega(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setMega(false);
+    };
+    document.addEventListener("pointerdown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [mega]);
+
+  useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [drawer]);
@@ -88,6 +108,7 @@ export default function TopNav({
   function pick(id) {
     setOpen(null);
     setDrawer(false);
+    setMega(false);
     onNav(id);
   }
 
@@ -100,7 +121,6 @@ export default function TopNav({
     },
   });
 
-  const isActive = (g) => (g.items || g.sections ? allItems(g).some((it) => it.id === mode) : g.id === mode);
 
   function toggle(key) {
     setOpen((o) => (o === key ? null : key));
@@ -178,6 +198,7 @@ export default function TopNav({
             e.preventDefault();
             setOpen(null);
             setDrawer(false);
+            setMega(false);
             onBrand();
           }}
         >
@@ -186,66 +207,35 @@ export default function TopNav({
         </a>
 
         <nav className="tn-nav" ref={navRef} aria-label={t("chrome.menu")}>
-          {groups.map((g) =>
-            g.items || g.sections ? (
-              <div className="tn-item" key={g.label}>
-                <button
-                  ref={(el) => { triggers.current[g.label] = el; }}
-                  className={`tn-trigger ${isActive(g) ? "active" : ""} ${open === g.label ? "open" : ""}`}
-                  aria-expanded={open === g.label}
-                  aria-haspopup="true"
-                  onClick={() => toggle(g.label)}
-                  onKeyDown={(e) => onTriggerKey(g.label, e)}
-                >
-                  {g.label}
-                  {allItems(g).some((it) => it.badge) && <span className="tn-new-dot" aria-hidden="true" />}
-                  <Caret />
-                </button>
-
-                {open === g.label && (
-                  <div
-                    className={`tn-menu ${g.sections ? "tn-menu-sections" : ""}`}
-                    ref={(el) => { menus.current[g.label] = el; }}
-                    onKeyDown={(e) => onMenuKey(g.label, e)}
-                  >
-                    {sectionsOf(g).map((sec, si) => (
-                      <div className="sh-menu-sec" key={sec.label || si} role="group" aria-label={sec.label || undefined}>
-                        {sec.label && <div className="sh-menu-sec-label" aria-hidden="true">{sec.label}</div>}
-                        {sec.items.map((it) => (
-                          <a
-                            key={it.id}
-                            className={`tn-menu-item ${mode === it.id ? "active" : ""}`}
-                            aria-current={mode === it.id ? "page" : undefined}
-                            {...linkProps(it.id, it.href)}
-                          >
-                            <span className="tn-menu-ic">{it.icon}</span>
-                            <span className="tn-menu-text">
-                              <span className="tn-menu-label">
-                                {it.label}
-                                {it.badge && <span className="badge rounded-pill">{it.badge}</span>}
-                              </span>
-                              {it.hint && <small>{it.hint}</small>}
-                            </span>
-                          </a>
-                        ))}
-                      </div>
-                    ))}
-                    {renderTail(g, false)}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <a
-                key={g.id}
-                className={`tn-link ${mode === g.id ? "active" : ""}`}
-                aria-current={mode === g.id ? "page" : undefined}
-                {...linkProps(g.id, g.href)}
-              >
-                {g.label}
-              </a>
-            ),
-          )}
+          <MenuButton
+            open={mega}
+            onToggle={() => { setOpen(null); setMega((m) => !m); }}
+            label={t("chrome.menu")}
+            closeLabel={t("chrome.close")}
+            dot={groups.some((g) => (g.items || g.sections) && allItems(g).some((it) => it.badge))}
+            controls="tn-mega"
+          />
+          {groups.filter((g) => !(g.items || g.sections)).map((g) => (
+            <a
+              key={g.id}
+              className={`tn-link ${mode === g.id ? "active" : ""}`}
+              aria-current={mode === g.id ? "page" : undefined}
+              {...linkProps(g.id, g.href)}
+            >
+              {g.label}
+            </a>
+          ))}
         </nav>
+
+        <MegaMenu
+          id="tn-mega"
+          open={mega}
+          groups={groups}
+          mode={mode}
+          linkProps={linkProps}
+          onClose={() => setMega(false)}
+          panelRef={megaRef}
+        />
 
         {search ? <div className="tn-search">{search}</div> : <div className="tn-search sh-search-empty" />}
 
