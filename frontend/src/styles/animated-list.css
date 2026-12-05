@@ -204,3 +204,4 @@ MIT License, Copyright (c) David Haz
 .site-list-item.al-lb { padding: 0; }
 .site-list-item.al-lb .lb-row { border-bottom: none; padding: 9px 12px; border-radius: inherit; }
 .site-list-item.al-lb .lb-row:hover { background: none; }
+.site-list .animated-list__viewport { overflow: visible; overscroll-behavior: auto; }

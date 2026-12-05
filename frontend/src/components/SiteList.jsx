@@ -1,6 +1,6 @@
 import AnimatedList from "./AnimatedList.jsx";
 
-export default function SiteList({ items, renderItem, onItemSelect, itemClassName = "", stagger = 0.04, ...rest }) {
+export default function SiteList({ items, renderItem, onItemSelect, itemClassName = "", className = "", stagger = 0.04, ...rest }) {
   return (
     <AnimatedList
       items={items}
@@ -18,6 +18,7 @@ export default function SiteList({ items, renderItem, onItemSelect, itemClassNam
       animateOnce
       stagger={stagger}
       enableArrowNavigation={false}
+      className={`site-list ${className}`.trim()}
       itemClassName={`site-list-item ${itemClassName}`.trim()}
       {...rest}
     />
