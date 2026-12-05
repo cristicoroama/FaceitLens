@@ -444,7 +444,7 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
           <div className="ph-elo-label">{t("ph.faceitElo")}</div>
           <div className="ph-elo-row">
             <FaceitLevel level={player.skill_level} size={46} />
-            <div className="ph-elo-value"><CountUp value={player.elo} /></div>
+            <div className="ph-elo-value"><CountUp value={player.elo} mode="roll" duration={2.4} replayOnHover /></div>
           </div>
         </div>
       </div>
