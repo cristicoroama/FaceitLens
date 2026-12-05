@@ -5,6 +5,7 @@ import { mapKey, mapLabel, MapIcon } from "../map-art.jsx";
 import { Icon } from "../icons.jsx";
 import csrepLogo from "../assets/csrep-logo.webp";
 import "../styles/match-social.css";
+import ShinyText from "./ShinyText.jsx";
 import "../styles/match.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
@@ -333,7 +334,7 @@ function Awards({ awards, onPick }) {
           <div className="mr-mvp-left">
             <span className="mr-mvp-tile" aria-hidden="true">{Icon.trophy}</span>
             <div className="mr-mvp-id">
-              <span className="badge badge-warning badge-soft">Player of the match</span>
+              <span className="badge badge-warning badge-soft"><ShinyText text="Player of the match" color="#ffb33d" shineColor="#fff3d6" speed={2.2} delay={2} shineWidth={45} /></span>
               <AwardFace p={mvp.player} onPick={onPick} size={44} />
             </div>
           </div>

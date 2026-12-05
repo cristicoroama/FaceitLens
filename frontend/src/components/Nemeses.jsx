@@ -1,3 +1,4 @@
+import SiteList from "./SiteList.jsx";
 function initials(name) {
   return (name || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "?";
 }
@@ -17,16 +18,15 @@ export default function Nemeses({ nemeses, onPick }) {
         <div className="panel-title">Nemeses</div>
         <div className="panel-sub">rivals you meet most</div>
       </div>
-      <div className="lrows stagger">
-        {nemeses.map((n, i) => {
+      <SiteList
+        items={nemeses}
+        itemClassName={`al-lrow ${onPick ? "lrow-click" : ""}`}
+        onItemSelect={onPick ? (n) => onPick(n.nickname) : undefined}
+        renderItem={(n, i) => {
           const wr = Number(n.win_rate) || 0; // player's WR vs this rival
           const color = wr >= 50 ? "var(--win)" : "var(--loss)";
           return (
-            <div
-              className={`lrow ${onPick ? "lrow-click" : ""}`}
-              key={n.nickname}
-              onClick={onPick ? () => onPick(n.nickname) : undefined}
-            >
+            <>
               <span className="lrow-rank">#{i + 1}</span>
               {n.avatar ? (
                 <img className="lrow-ava img" src={n.avatar} alt="" loading="lazy"
@@ -44,10 +44,10 @@ export default function Nemeses({ nemeses, onPick }) {
                 <div className="lrow-big" style={{ color }}>{n.win_rate}%</div>
                 <div className="lrow-dim">{n.games} faced</div>
               </div>
-            </div>
+            </>
           );
-        })}
-      </div>
+        }}
+      />
     </div>
   );
 }

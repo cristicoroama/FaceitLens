@@ -1,3 +1,4 @@
+import SiteList from "./SiteList.jsx";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import StatsPlayerLink from "./StatsPlayerLink.jsx";
@@ -191,10 +192,13 @@ export default function Leaderboard({ onPick, initialRegion, initialCountry }) {
       ) : (
         <>
           <div className="panel lb-list">
-            {items.map((p) => (
+            <SiteList
+              items={items.map((p) => ({ ...p, id: p.player_id || `${p.position}-${p.nickname}` }))}
+              itemClassName="al-lb"
+              stagger={0.015}
+              renderItem={(p) => (
               <StatsPlayerLink
                 className="lb-row"
-                key={p.player_id || `${p.position}-${p.nickname}`}
                 nickname={p.nickname}
                 onPick={onPick}
               >
@@ -209,7 +213,8 @@ export default function Leaderboard({ onPick, initialRegion, initialCountry }) {
                 </span>
                 <span className="lb-elo">{p.elo?.toLocaleString() ?? "—"}</span>
               </StatsPlayerLink>
-            ))}
+              )}
+            />
           </div>
 
           {hasMore && (
