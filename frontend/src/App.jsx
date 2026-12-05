@@ -1,3 +1,4 @@
+import SiteBackground from "./components/SiteBackground.jsx";
 import ShinyText from "./components/ShinyText.jsx";
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
@@ -1022,6 +1023,8 @@ export default function App({ lang = DEFAULT_LOCALE }) {
   }
 
   return (
+    <>
+    <SiteBackground />
     <div className="shell">
       <TopNav
         lang={lang}
@@ -1506,5 +1509,6 @@ export default function App({ lang = DEFAULT_LOCALE }) {
         suppressed={mode === "whatsnew" || !!routeNick || !!routeSteam || !!routeHandle}
       />
     </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import CountUp from "./CountUp.jsx";
+import DecryptedText from "./DecryptedText.jsx";
 import LiveMatch from "./LiveMatch.jsx";
 import { FaceitLevel, Flag, ChallengerBadge } from "./RankIcons.jsx";
 import { SteamIcon, FaceitIcon, TwitchIcon } from "./BrandIcons.jsx";
@@ -235,7 +236,18 @@ export default function PlayerHeader({ player, children, onRefresh, refreshing, 
                 <Flag country={player.country} size={22} />
               </span>
             )}
-            <h1 className="sh-ph-nick">{player.nickname}</h1>
+            <h1 className="sh-ph-nick">
+              <DecryptedText
+                key={player.nickname}
+                text={player.nickname}
+                animateOn="inViewHover"
+                sequential
+                revealDirection="start"
+                speed={40}
+                scrambleColor="#ff6a21"
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&*"
+              />
+            </h1>
             {/* Icon-only, the way every FACEIT tracker shows these: three small
                 marks in a row, no text and no pill. A word-sized "PREMIUM"
                 chip next to a nickname reads as a headline; the mark reads as
