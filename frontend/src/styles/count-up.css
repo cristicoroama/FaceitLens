@@ -1,0 +1,25 @@
+.cu-roll {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+.cu-col {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  position: relative;
+}
+.cu-strip {
+  display: flex;
+  flex-direction: column;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.34, 1.45, 0.5, 1);
+  will-change: transform;
+}
+.cu-strip > span { display: block; height: 1em; line-height: 1; text-align: center; }
+.cu-instant .cu-strip { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cu-strip { transition: none !important; }
+}

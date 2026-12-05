@@ -1,3 +1,4 @@
+import ShinyText from "./components/ShinyText.jsx";
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { PAGE_META, DEFAULT_TITLE, DEFAULT_DESC, SITE_URL, TOOL_PAGES } from "./page-meta.js";
@@ -1083,7 +1084,7 @@ export default function App({ lang = DEFAULT_LOCALE }) {
           {showHome && (
             <div className="home-hero">
               <h1 className="home-title">
-                {hero.titleLead} <em>{hero.titleEm}</em>
+                {hero.titleLead} <em><ShinyText text={hero.titleEm} color="#ff6a21" shineColor="#ffe2d1" speed={2.6} delay={1.4} shineWidth={32} softness={0.85} glow={0.35} /></em>
               </h1>
               <p className="home-sub">{hero.sub}</p>
 

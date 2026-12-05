@@ -1,3 +1,4 @@
+import SiteList from "./SiteList.jsx";
 import { useState } from "react";
 import SkillBadge from "./SkillBadge.jsx";
 import { useCommunityData } from "../lib/community-api.js";
@@ -45,13 +46,12 @@ export default function Climbers({ onPick, limit = 10, initialDays = 7 }) {
       )}
 
       {items.length > 0 && (
-        <div className="lrows stagger">
-          {items.map((c, i) => (
-            <div
-              key={c.player_id || c.nickname}
-              className={`lrow ${onPick ? "lrow-click" : ""}`}
-              onClick={onPick ? () => onPick(c.nickname) : undefined}
-            >
+        <SiteList
+          items={items.map((c) => ({ ...c, id: c.player_id || c.nickname }))}
+          itemClassName={`al-lrow ${onPick ? "lrow-click" : ""}`}
+          onItemSelect={onPick ? (c) => onPick(c.nickname) : undefined}
+          renderItem={(c, i) => (
+            <>
               <span className="lrow-rank">#{i + 1}</span>
               <SkillBadge level={c.level} size={26} />
               <div className="lrow-main">
@@ -67,9 +67,9 @@ export default function Climbers({ onPick, limit = 10, initialDays = 7 }) {
                 <div className="lrow-big" style={{ color: "var(--win)" }}>+{c.gain}</div>
                 <div className="lrow-dim">{c.start_elo} → {c.elo}</div>
               </div>
-            </div>
-          ))}
-        </div>
+            </>
+          )}
+        />
       )}
       <div className="cm-foot">Among players tracked by FaceitLens, from daily ELO snapshots.</div>
     </div>

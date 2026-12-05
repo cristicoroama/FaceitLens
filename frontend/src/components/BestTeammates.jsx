@@ -1,3 +1,4 @@
+import SiteList from "./SiteList.jsx";
 import { SynergyDelta, useSynergy } from "./TeammatesFull.jsx";
 
 function initials(name) {
@@ -18,16 +19,15 @@ export default function BestTeammates({ mates, onPick, nickname }) {
         <div className="panel-title">Best Teammates</div>
         <div className="panel-sub">by win rate together</div>
       </div>
-      <div className="lrows stagger">
-        {mates.map((m, i) => {
+      <SiteList
+        items={mates}
+        itemClassName={`al-lrow ${onPick ? "lrow-click" : ""}`}
+        onItemSelect={onPick ? (m) => onPick(m.nickname) : undefined}
+        renderItem={(m, i) => {
           const wr = Number(m.win_rate) || 0;
           const color = wr >= 50 ? "var(--win)" : "var(--loss)";
           return (
-            <div
-              className={`lrow ${onPick ? "lrow-click" : ""}`}
-              key={m.nickname}
-              onClick={onPick ? () => onPick(m.nickname) : undefined}
-            >
+            <>
               <span className="lrow-rank">#{i + 1}</span>
               {m.avatar ? (
                 <img className="lrow-ava img" src={m.avatar} alt="" loading="lazy"
@@ -45,10 +45,10 @@ export default function BestTeammates({ mates, onPick, nickname }) {
                 <div className="lrow-big" style={{ color }}>{m.win_rate}%</div>
                 <div className="lrow-dim">{m.games} games</div>
               </div>
-            </div>
+            </>
           );
-        })}
-      </div>
+        }}
+      />
     </div>
   );
 }
